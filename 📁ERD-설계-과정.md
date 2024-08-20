@@ -8,7 +8,7 @@
     - 동사(비지니스) 테이블 : 주문(하다).<br>
        👉 '아메리카노', '사용자' 는 부모, 자식 관계를 맺을 수 없습니다. 따라서 '주문하다' 라는 동사 테이블로 관계를 맺을 수 있습니다. <br>
 
-- ### [✔ for-work 적용](https://github.com/seokin23/for-work/wiki/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98-%EB%B0%8F-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84-(for%E2%80%90work)))
+- ### [✔ for-work 적용](https://github.com/seokin23/for-work/wiki/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98-%EB%B0%8F-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84-(for%E2%80%90work))
 ### [b. 스터디 모집]
 
 ### 2. 테이블 정규화
