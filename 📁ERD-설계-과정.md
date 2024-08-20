@@ -1,6 +1,6 @@
 ## 1. 요구사항 정의 및 테이블 설계
 
-### [### a. 이력서 구매](https://github.com/seokin23/for-work/wiki/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98-%EB%B0%8F-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84-(%EC%9D%B4%EB%A0%A5%EC%84%9C-%ED%8C%90%EB%A7%A4)
+### [a. 이력서 구매](https://github.com/seokin23/for-work/wiki/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98-%EB%B0%8F-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%84%A4%EA%B3%84-(%EC%9D%B4%EB%A0%A5%EC%84%9C-%ED%8C%90%EB%A7%A4))
 ### [b. 스터디 모집]
 
 - 요구사항을 분석해서 명확한 명사와 명사끼리 어떤 관계를 맺어주는 동사(비지니스)를 분류
