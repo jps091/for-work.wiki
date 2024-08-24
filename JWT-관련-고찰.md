@@ -1,0 +1,20 @@
+### 과거의 내가 생각 했던 JWT
+
+AccessToken, RefreshToken 이 왜 존재하는지에 대해 크게 고민해 보지 않은 거 같습니다. 그냥 단지 보안성을 위해 AccessToken은 짧은 수명, RefreshToken은 긴 수명을 갖는다고 생각했고, 이렇게 함으로써 보안적인 부분은 충분히 커버가 될 거라고 생각했습니다.
+
+### 하지만…. 공부를 하면 *할수록* JWT의 중요성과 왜 사용하는 이유에 대해 *알 수 있었다..*
+```java
+// 과거에 사용했던 JWT 코드 일부
+// Refresh 토큰을 따로 저장하지 않고 TokenResponse에 담아 쿠키 형태로 바로 사용
+    @Builder
+    public TokenResponse(String accessToken, LocalDateTime accessTokenExpiredAt, String refreshToken, LocalDateTime refreshTokenExpiredAt) {
+        this.accessToken = accessToken;
+        this.accessTokenExpiredAt = accessTokenExpiredAt;
+        this.refreshToken = refreshToken;
+        this.refreshTokenExpiredAt = refreshTokenExpiredAt;
+    }
+```
+
+### 현재의 제가 생각 하고 있는 JWT
+
+어떤 부분에서 강점이 있어서 ‘세션’ 대신 ‘JWT’ 방식을 선택했는지 이유가 중요하다고 생각합니다. **세션과 토큰의 제가 생각하는 가장 큰 차이점은 "state"와 "stateless”방식에서의 차이라고 생각합니다.**기본적으로 세션은 서버에 상태를 유지하고 있는 반면, 토큰은 서버에 상태를 유지하고 있지 않습니다. 이점에서 발생되는 파급력은 엄청나다고 생각합니다. 기본적으로 ‘온디맨드 클라우드 서버 방식’ 환경에서 어플리케이션을 실행할때 JWT 방식을 사용하면 ‘Scale-Out’을 할때 서버간의 동기화를 하지않아도 되고, 독립적으로 요청을 처리할 수 있습니다. 또한 서버가 인증,인가에 관련된 상태를 갖고 있지 않고 단지 클라이언트측에서 보내는 정보만을 가지고 요청을 처리 하기 때문에 API 간의 통신에서 더 유리하다고 볼 수 있습니다. 
