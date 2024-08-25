@@ -33,19 +33,20 @@
     public TokenResponse issueTokenResponse(User user) {
 
         refreshTokenRepository.findByUserId(user.getId())
-				        // RefreshToken이 존재한다면
+                 // RefreshToken이 존재한다면
                 .ifPresentOrElse(refreshToken -> {
-		                // 수명 만료
+		     // 수명 만료시 재발급
                     if(isTimeOutRefreshToken(refreshToken)){
-                        reissueRefreshToken(refreshToken, user); // 재발급
+                        reissueRefreshToken(refreshToken, user);
                     }
                 }, () -> {
-		                // 없다면 신규발급
+		    // 없다면 신규발급
                     issueRefreshToken(user);
                 });
         return createTokenResponse(user);
     }
-		// AccessToken이 만료 되었을때 RefreshToken으로 재발급 여부 판단
+
+    // AccessToken이 만료 되었을때 RefreshToken으로 재발급 여부 판단
     public TokenResponse reissueTokenResponse(String refreshTokenValue) {
 
         // 리프레쉬 토큰 값 자체로 데이터베이스에서 검색
