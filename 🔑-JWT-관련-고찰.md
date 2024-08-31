@@ -35,14 +35,14 @@ AccessToken, RefreshToken 이 왜 존재하는지에 대해 크게 고민해 
     public TokenResponse issueTokenResponse(User user) {
 
         refreshTokenRepository.findByUserId(user.getId())
-				        // RefreshToken이 존재한다면
+		// RefreshToken이 존재한다면
                 .ifPresentOrElse(refreshToken -> {
-		                // 수명 만료
+		    // 수명 만료
                     if(isTimeOutRefreshToken(refreshToken)){
                         reissueRefreshToken(refreshToken, user); // 재발급
                     }
                 }, () -> {
-		                // 없다면 신규발급
+		    // 없다면 신규발급
                     issueRefreshToken(user);
                 });
         return createTokenResponse(user);
@@ -68,4 +68,4 @@ AccessToken, RefreshToken 이 왜 존재하는지에 대해 크게 고민해 
 ```
 ### ✔정리
 
-이렇게 설계 함으로써 JWT의 "stateless”방식 장점을 유지 하면서도 사용자의 경험을 향상 개선 할 수 있었습니다. AccessToken의 짧은 수명, RefreshToken을 데이터베이스에 저장해서 보안을 강화하는 동시에, RefreshToken을 통해 사용자가 원활하게 서비스에 접근할 수 있도록 했습니다. 이를 통해 사용자에게는 더 나은 경험을 제공하면서도 보안 측면에서의 이점을 유지할 수 있습니다.
+개선방안을 적용함으로써 JWT의 "stateless”방식 장점을 유지하면서도 사용자의 경험을 향상 개선할 수 있었습니다. AccessToken의 짧은 수명, RefreshToken을 데이터베이스에 저장해서 보안을 강화하는 동시에, RefreshToken을 통해 사용자가 원활하게 서비스에 접근할 수 있도록 했습니다. 이를 통해 사용자에게는 더 나은 경험을 제공하면서도 보안 측면에서의 이점을 유지할 수 있습니다.
