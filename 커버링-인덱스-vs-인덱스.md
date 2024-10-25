@@ -36,7 +36,7 @@ Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루�
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/780a8ed6-000c-42d8-8fe3-f4eb65d70687">
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/286fac33-0172-4d05-97c2-c2d506b3e0c2">
 
-**`평균 소요시간(ms)` `1192` -> `1258` -> `989` **
+****`평균 소요시간(ms)` `1192` -> `1258` -> `989` ****
 
 
 
