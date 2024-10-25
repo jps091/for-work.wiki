@@ -30,7 +30,7 @@ Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루�
 
 ### 2.3 개선 방안
 
- - 필요한 컬럼만을 가져오는 방법은 유지하면서 썸네일 이미지 테이블을 조인하여 추가로 썸네일 이미지 URL을 SELECT 절에 추가 하였습니다. 또한 커버링 인덱스 도입 전의 `멀티 컬럼 인덱스`를 사용 하였습니다.
+필요한 컬럼만을 가져오는 방법은 유지하면서 썸네일 이미지 테이블을 조인하여 추가로 썸네일 이미지 URL을 SELECT 절에 추가 하였습니다. 또한 커버링 인덱스 도입 전의 `멀티 컬럼 인덱스`를 사용 하였습니다.
 
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/8115802b-6961-4bc8-bcdb-ed40c51fe790">
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/780a8ed6-000c-42d8-8fe3-f4eb65d70687">
