@@ -12,7 +12,10 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
             backoff =  @Backoff(delay = 2000)
     )
 ```
-2. 서버에 문제로 `상태코드 500` 관련 결제 실패시 관련 정보를 별도의 `RetryLog` 테이블에 저장 하고, `사용자`에겐 `적절한 오류 메세지`를 제공해서 사용자의 이탈을 최소화 하도록 설계 하였습니다.
+
+2. `@Retryable` 이 정상적으로 `재시도`를 하는지 `테스트`는 포스트맨 `Mock server`를 만들어서 테스트를 진행 하였습니다.
+   <img width="700" height="30" alt="image" src="https://github.com/user-attachments/assets/56dadab0-1beb-4d4f-aeb6-9248619d72e5">
+3. 서버에 문제로 `상태코드 500` 관련 결제 실패시 관련 정보를 별도의 `RetryLog` 테이블에 저장 하고, `사용자`에겐 `적절한 오류 메세지`를 제공해서 사용자의 이탈을 최소화 하도록 설계 하였습니다.
 
 ```java
      private void throwApiExceptionIfStatusCode500(Exception e, String retryId, RetryType confirm) {
@@ -24,10 +27,6 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
         }
     }
 ```
-
-3. `@Retryable` 이 정상적으로 `재시도`를 하는지 `테스트`는 포스트맨 `Mock server`를 만들어서 테스트를 진행 하였습니다.
-   <img width="700" height="30" alt="image" src="https://github.com/user-attachments/assets/56dadab0-1beb-4d4f-aeb6-9248619d72e5">
-
 
 4. 결제를 정상적으로 성공 한다면 PG 에서 제공하는 고유한 `PaymentKey`가 존재 하는데 이를 `Transcations` 테이블을 만들어서 주문에 대한 `결제 정보` 및 `PaymentKey`를 저장 하여 고객이 추후 환불 및 결제 관련 요청을 할때 처리 할 수 있도록 설계하였습니다.
 
