@@ -24,9 +24,13 @@ Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루�
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/d359f2e9-3233-49cc-b787-231c33e69d82">
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/449a1914-d944-48f1-8c83-7ac258f4d428">
 
+***
+
 ### 2.2 원인 분석
 
 판매글 테이블은 기본적으로 썸네일 이미지 테이블의 PK를 FK로 갖고 있는데 커버링 인덱스 사용을 위해 해당 ID를 우선 SLECT절을 통해 가져오고 추후 비지니스 로직에서 썸네일 이미지 테이블을 `조회 하는 로직`이 포함 되어 있었습니다. 실제 테이블 조회 없이 인덱스만 활용해서 빠른 결과를 낼 수 있는 커버링 인덱스의 장점을 썸네일 테이블 조회 로직이 추가되면서 장점을 활용 하지 못하고 오히려 성능저하의 원인임을 파악 했습니다.
+
+***
 
 ### 2.3 개선 방안
 
