@@ -19,27 +19,22 @@
 
 ### ✔ QueryDsl  사용
 
- `QueryDsl`을 사용하여 필요한 데이터만 선택적으로 가져오는 방식으로 **트래픽을 최소화**하고 성능을 개선하기로 결정했습니다. 다음과 같이 필요한 열만 선택적으로 조회하여, 데이터베이스에서 **최소한의 트래픽**으로 데이터를 가져옵니다.
+ `QueryDsl`의`Projections`을 사용하여 필요한 데이터만 선택적으로 가져오는 방식으로 **트래픽을 최소화**하고 성능을 개선하기로 결정했습니다. 다음과 같이 필요한 열만 선택적으로 조회하여, 데이터베이스에서 **최소한의 트래픽**으로 데이터를 가져옵니다.
 
 ```java
-                .select(Projections.fields(SalesPostResponse.class,
-                        salesPostEntity.id.as("id"),
-                        salesPostEntity.title.as("title"),
-                        resumeEntity.price.as("price"),
-                        thumbnailImageEntity.url.as("thumbnailImage_url"), 
-                        salesPostEntity.viewCount.as("viewCount"),
-                        salesPostEntity.salesQuantity.as("salesQuantity"),
+                .select(Projections.fields(SalesPostSearchDto.class,
+                        resumeEntity.id.as("resumeId"),
                         resumeEntity.fieldType.as("field"),
                         resumeEntity.levelType.as("level"),
-                        salesPostEntity.salesStatus.as("status"),
-                        salesPostEntity.registeredAt.as("registeredAt")))
+                        resumeEntity.price.as("price")
+                
 ```
 
 ### ✔ 실제 성능 측정 비교(Jmeter)
 
-```java
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/5cc04f9d-24de-4694-b60c-958abb36a17a">
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/d1a3d429-9a2f-4093-8db5-26f3db14a794">
 
-```
 
 ### ✔결론
 
