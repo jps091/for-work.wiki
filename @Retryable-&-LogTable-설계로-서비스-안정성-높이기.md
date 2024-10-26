@@ -49,7 +49,7 @@ Transaction tx = Transaction.create(currentUser, body.getRequestId(), body.getPa
 
 ```java
     @Retryable(
-            value = { MailSendException.class, MailException.class },
+            value = { MailException.class, SocketTimeoutException.class, ConnectTimeoutException.class }
             maxAttempts = 1,
             backoff =  @Backoff(delay = 2000)
     )
