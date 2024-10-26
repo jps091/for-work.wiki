@@ -5,6 +5,7 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
 ### 결제 관련 재시도 & 로그 등록
 
 결제 메서드에서 `SocketTimeoutException` 으로 인해 실패 하게되면 아래의 코드 처럼 2초간격으로 2번 재시도를 한뒤 성공을 하면 RetryLog 테이블에 따로 저장을 안하지만 재시도도 실패를 한다면 테이블에 관련 정보를 저장 하도록 하였습니다.
+ - 결제 실패시 `상태코드 500`을 반환 하지만 사용자가 서비스를 이탈하지 않게 `적절한 메세지`를 반환도록 하였습니다
 
 ```java
     @Retryable(
@@ -18,7 +19,7 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
     if (e instanceof RestClientException && e.getCause() instanceof SocketTimeoutException) {
 	// 멱등키와 함께 관련 정보 저장    
          retryLogService.register(body.getRequestId(), RetryType.CONFIRM, e);
-         throw new ApiException(TransactionErrorCode.SERVER_ERROR);
+         throw new ApiException(TransactionErrorCode.SERVER_ERROR); // 사용자에게 관련 메세지를 알려줌
       }
 ```
 
