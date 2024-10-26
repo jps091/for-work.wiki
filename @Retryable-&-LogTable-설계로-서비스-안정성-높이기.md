@@ -23,7 +23,7 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
 ```
 
 
-결제를 정상적으로 성공 한다면 PG 에서 제공하는 고유한 PaymentKey가 존재 하는데 이를 Transcations 테이블을 만들어서 주문에 대한 결제 정보 및 PaymentKey를 저장 하여 고객이 추후 환불 및 결제 관련 요청을 할때 처리 할 수 있도록 설계하였습니다.
+결제를 정상적으로 성공 한다면 PG 에서 제공하는 고유한 `PaymentKey`가 존재 하는데 이를 `Transcations` 테이블을 만들어서 주문에 대한 `결제 정보` 및 `PaymentKey`를 저장 하여 고객이 추후 환불 및 결제 관련 요청을 할때 처리 할 수 있도록 설계하였습니다.
 
 ```java
 // 결제 성공시
@@ -55,6 +55,9 @@ Transaction tx = Transaction.create(currentUser, body.getRequestId(), body.getPa
         }
     }  
 ```
+
+***
+
 
 ### 정리
 
