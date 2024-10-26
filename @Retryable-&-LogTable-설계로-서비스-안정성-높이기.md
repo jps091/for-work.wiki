@@ -22,9 +22,21 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
       }
 ```
 
+
+결제를 정상적으로 성공 한다면 PG 에서 제공하는 고유한 PaymentKey가 존재 하는데 이를 Transcations 테이블을 만들어서 주문에 대한 결제 정보 및 PaymentKey를 저장 하여 고객이 추후 환불 및 결제 관련 요청을 할때 처리 할 수 있도록 설계하였습니다.
+
+```java
+// 결제 성공시
+ConfirmPaymentRequest body;
+Transaction tx = Transaction.create(currentUser, body.getRequestId(), body.getPaymentKey(), body.getAmount(), TransactionType.PAYMENT);
+                 transactionRepository.save(tx);  
+```
+
+***
+
 ### 메일 발송 재시도 & 로그 등록
 
-추후 서비스 운영중 고객이 발송한 메일에 대해 어떤 요청을 할 수 있으므로 메일 발송은 결제와 다르게 전송 실패 여부 관계 없이 로그 테이블에 모든 행위를 저장 하도록 하였습니다.
+추후 서비스 운영중 고객이 발송한 메일에 대해 어떤 요청을 할 수 있으므로 메일 발송은 로그 테이블에 전송 및 실패에 대해 저장 하도록 하였습니다.
 
 ```java
     @Retryable(
