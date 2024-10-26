@@ -16,7 +16,7 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
     
     //코드 일부
     if (e instanceof RestClientException && e.getCause() instanceof SocketTimeoutException) {
-				 // 멱등키와 함께 관련 정보 저장    
+	// 멱등키와 함께 관련 정보 저장    
          retryLogService.register(body.getRequestId(), RetryType.CONFIRM, e);
          throw new ApiException(TransactionErrorCode.SERVER_ERROR);
       }
