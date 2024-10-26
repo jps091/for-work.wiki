@@ -1,0 +1,49 @@
+### 개요
+
+for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송` 입니다. 따라서 해당 로직에 `@Retryable` 을 활용해서 예외 발생시 `재시도`를 할 수 있는 기능을 추가 하였고 별도의 `RetryLog`, `MailLog` 테이블을 만들어서 관련 정보를 `저장` 하도록 설계 하였습니다.
+
+### 결제 관련 재시도 & 로그 등록
+
+결제 메서드에서 `SocketTimeoutException` 으로 인해 실패 하게되면 아래의 코드 처럼 2초간격으로 2번 재시도를 한뒤 성공을 하면 RetryLog 테이블에 따로 저장을 안하지만 재시도도 실패를 한다면 테이블에 관련 정보를 저장 하도록 하였습니다.
+
+```java
+    @Retryable(
+            value = SocketTimeoutException.class,
+            maxAttempts = 2,
+            backoff =  @Backoff(delay = 2000)
+    )
+    public void confirm(ConfirmPaymentDto body){...};
+    
+    //코드 일부
+    if (e instanceof RestClientException && e.getCause() instanceof SocketTimeoutException) {
+				 // 멱등키와 함께 관련 정보 저장    
+         retryLogService.register(body.getRequestId(), RetryType.CONFIRM, e);
+         throw new ApiException(TransactionErrorCode.SERVER_ERROR);
+      }
+```
+
+### 메일 발송 재시도 & 로그 등록
+
+추후 서비스 운영중 고객이 발송한 메일에 대해 어떤 요청을 할 수 있으므로 메일 발송은 결제와 다르게 전송 실패 여부 관계 없이 로그 테이블에 모든 행위를 저장 하도록 하였습니다.
+
+```java
+    @Retryable(
+            value = { MailSendException.class, MailException.class },
+            maxAttempts = 1,
+            backoff =  @Backoff(delay = 2000)
+    )
+    public void sendEmail(PurchaseResponse purchaseResponse){
+        try{
+            mailSender.send(purchaseResponse.getEmail(), title, content);
+            mailLogService.registerSuccessLog(purchaseResponse); // 성공시
+        }catch (Exception e){
+            log.error("send email fail orderId={}", purchaseResponse.getOrderId(), e);
+            mailLogService.registerFailLog(purchaseResponse, e); // 실패시
+            throw e;
+        }
+    }  
+```
+
+### 정리
+
+`재시도` 기능을 도입 해서 서비스를 운영시 핵심 비지니스 로직에 대한 `안정성`을 높였고, 관련 `로그`를 저장하여 추후 문제가 발생 했을시 `대처`가 가능 하도록 서비스를 설계 하였습니다.
