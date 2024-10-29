@@ -1,6 +1,28 @@
 ### 개요
 
-for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송` 입니다. 따라서 해당 로직에 `@Retryable` 을 활용해서 예외 발생시 `재시도`를 할 수 있는 기능을 추가 하였고 별도의 `RetryLog`, `MailLog` 테이블을 만들어서 관련 정보를 `저장` 하도록 설계 하였습니다.
+for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송` 입니다. 따라서 해당 로직에 `@Retryable` 을 활용해서 예외 발생시 `재시도`를 할 수 있는 기능을 추가 하였고 별도의 `RetryLog`, `MailLog` 테이블을 만들어서 관련 정보를 `저장` 하도록 설계 하였습니다. 또한 결제 같은 경우 고객의 실수 일명 `따닥` 이슈에 대해 서버에서 안전 하게 처리할 수 있는 `검증 로직`도 구현 하였습니다. 
+
+***
+
+
+### 결제 요청 멱등성 보장 하기
+동일한 결제 요청 즉 Post 요청에 대해 멱등성을 보장해야 결제 시스템의 안정성을 높일 수 있습니다. 따라서 결제에 대한 문자열 타입 requestId를 아래와 같은 패턴으로 만들어서 중복 결체 요청을 조기에 차단 하였습니다.
+- requestId = 현재 시간 (millis) / 5000 + "#" + userId + "-" + uuid 5자리
+```java
+    // 동일 유저가 5초 이내에 재 요청을 할 경우 예외 발생
+    @Transactional(readOnly = true)
+    public void validRequestId(String requestId) {
+        orderRepository.findByRequestId(requestId).ifPresent(order -> {
+            if (isRequestIdEqual(order.getRequestId(), requestId)) {
+                throw new ApiException(OrderErrorCode.ORDER_ALREADY_REQUEST);
+            }
+        });
+    }
+```
+
+
+***
+
 
 ### 결제 관련 재시도 & 로그 등록
 
@@ -68,6 +90,8 @@ Transaction tx = Transaction.create(currentUser, body.getRequestId(), body.getPa
 ***
 
 
-### 정리
+### 최종 흐름 및 정리
 
-`재시도` 기능을 도입 해서 서비스를 운영시 핵심 비지니스 로직에 대한 `안정성`을 높였고, 관련 `로그`를 저장하여 추후 문제가 발생 했을시 `대처`가 가능 하도록 서비스를 설계 하였습니다.
+<img width="900" height="450" alt="image" src="https://github.com/user-attachments/assets/2de832e6-20c2-48be-a09d-1c9f6e095261">
+
+핵심 비지니스 로직에 대해`재시도` 기능을 도입 해서 서비스에 `안정성`을 높였고, 관련 `로그`를 저장하여 추후 문제가 발생 했을시 `대처`가 가능 하도록 서비스를 설계 하였습니다.
