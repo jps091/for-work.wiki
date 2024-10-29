@@ -19,6 +19,7 @@ Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루�
 
 
 - 하지만 오히려 성능이 약간이지만 더 안 좋아진 것을 확인할 수가 있었고, 오히려 빨간점에 해당하는 쿼리는 타임아웃이 발생하는 상황도 일어 났습니다. 
+
   <img width="400" height="50" alt="image" src="https://github.com/user-attachments/assets/9a4c17e5-3d1a-401e-b756-f8453581fa01">
 
 
@@ -48,7 +49,10 @@ Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루�
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/b22d89ba-a412-45d9-8749-fab481db8d1d">
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/1342465b-ebc9-44ff-8f58-8ecfb4b8c536">
 
-**3 측정** **결과**
+
+***
+
+### 최종 측정 결과
 
 
   | TPS | 평균 소요 시간(ms)
