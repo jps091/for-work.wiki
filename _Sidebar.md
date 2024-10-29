@@ -4,6 +4,7 @@
 
 ### ❗ 성능 최적화
  - [No Offset & Count 전략으로 페이징 처리](https://github.com/jps091/for-work/wiki/No-Offset-&-Count-%EC%A0%84%EB%9E%B5%EC%9C%BC%EB%A1%9C-%ED%8E%98%EC%9D%B4%EC%A7%95-%EC%B2%98%EB%A6%AC)
+ - [커버링 인덱스 vs 인덱스](https://github.com/jps091/for-work/wiki/%EC%BB%A4%EB%B2%84%EB%A7%81-%EC%9D%B8%EB%8D%B1%EC%8A%A4-vs-%EC%9D%B8%EB%8D%B1%EC%8A%A4)
  - [로컬 캐싱 vs 글로벌 캐싱](https://github.com/jps091/for-work/wiki/%EB%A1%9C%EC%BB%AC-%EC%BA%90%EC%8B%B1-vs-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%BA%90%EC%8B%B1)
  - [Projections을 활용해서 성능 향상시키기](https://github.com/jps091/for-work/wiki/Projections%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%B4%EC%84%9C-%EC%84%B1%EB%8A%A5-%ED%96%A5%EC%83%81%EC%8B%9C%ED%82%A4%EA%B8%B0)
 
