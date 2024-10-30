@@ -1,1 +1,24 @@
 ## 프로젝트를 진행 하는 동안의 모든 과정을 기록하는 공간입니다.
+
+### ❗ 성능 최적화
+ - [No Offset & Count 전략으로 페이징 처리](https://github.com/jps091/for-work/wiki/No-Offset-&-Count-%EC%A0%84%EB%9E%B5%EC%9C%BC%EB%A1%9C-%ED%8E%98%EC%9D%B4%EC%A7%95-%EC%B2%98%EB%A6%AC)
+ - [커버링 인덱스 vs 인덱스](https://github.com/jps091/for-work/wiki/%EC%BB%A4%EB%B2%84%EB%A7%81-%EC%9D%B8%EB%8D%B1%EC%8A%A4-vs-%EC%9D%B8%EB%8D%B1%EC%8A%A4)
+ - [로컬 캐싱 vs 글로벌 캐싱](https://github.com/jps091/for-work/wiki/%EB%A1%9C%EC%BB%AC-%EC%BA%90%EC%8B%B1-vs-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%BA%90%EC%8B%B1)
+ - [Projections을 활용해서 성능 향상시키기](https://github.com/jps091/for-work/wiki/Projections%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%B4%EC%84%9C-%EC%84%B1%EB%8A%A5-%ED%96%A5%EC%83%81%EC%8B%9C%ED%82%A4%EA%B8%B0)
+
+### ❗ 회고
+ - [도메인을 도입한 이유](https://github.com/jps091/for-work/wiki/%EB%8F%84%EB%A9%94%EC%9D%B8%EC%9D%84-%EB%8F%84%EC%9E%85%ED%95%9C-%EC%9D%B4%EC%9C%A0)
+ - [@Retryable & LogTable 설계로 서비스 안정성 높이기](https://github.com/jps091/for-work/wiki/@Retryable-&-LogTable-%EC%84%A4%EA%B3%84%EB%A1%9C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%88%EC%A0%95%EC%84%B1-%EB%86%92%EC%9D%B4%EA%B8%B0)
+ - [복잡한 검색 조건 처리 방법](https://github.com/jps091/for-work/wiki/%EA%B2%80%EC%83%89-%EC%A1%B0%EA%B1%B4-%EC%B2%98%EB%A6%AC-%EB%B0%A9%EB%B2%95)
+ - [JWT](https://github.com/jps091/for-work/wiki/JWT)
+
+### ❗ 트러블 슈팅
+- [왜 h2 메모리 DB가 연결이 안될까?](https://github.com/jps091/for-work/wiki/%EC%99%9C-h2-%EB%A9%94%EB%AA%A8%EB%A6%AC-DB%EA%B0%80-%EC%97%B0%EA%B2%B0%EC%9D%B4-%EC%95%88%EB%90%A0%EA%B9%8C%3F)
+- [@Transactional, AOP ](https://github.com/jps091/for-work/wiki/@Transactional,-AOP)
+
+### ❗ 데이터베이스
+- [ERD 설계 방법](https://github.com/jps091/for-work/wiki/ERD-%EC%84%A4%EA%B3%84)
+- [MVCC & SELECT FOR UPDATE](https://github.com/jps091/for-work/wiki/MVCC-&-SELECT-FOR-UPDATE)
+
+### ❗ 테스트 코드
+ - [테스트 코드 작성 방법](https://github.com/jps091/for-work/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-%EB%B0%A9%EB%B2%95)
