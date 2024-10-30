@@ -18,8 +18,9 @@
 - [왜 h2 메모리 DB가 연결이 안될까?](https://github.com/jps091/for-work/wiki/%EC%99%9C-h2-%EB%A9%94%EB%AA%A8%EB%A6%AC-DB%EA%B0%80-%EC%97%B0%EA%B2%B0%EC%9D%B4-%EC%95%88%EB%90%A0%EA%B9%8C%3F)
 - [@Transactional, AOP ](https://github.com/jps091/for-work/wiki/@Transactional,-AOP)
 
-### ❗ ERD
+### ❗ 데이터베이스
 - [ERD 설계 방법](https://github.com/jps091/for-work/wiki/ERD-%EC%84%A4%EA%B3%84)
+- [MVCC & SELECT FOR UPDATE](https://github.com/jps091/for-work/wiki/MVCC-&-SELECT-FOR-UPDATE)
 
 ### ❗ 테스트 코드
  - [테스트 코드 작성 방법](https://github.com/jps091/for-work/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-%EB%B0%A9%EB%B2%95)
