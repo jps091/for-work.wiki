@@ -24,6 +24,7 @@ Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루�
 
 
 - 해당 테스트가 제대로 커버링 인덱스를 타는지 EXPLAIN 을 통해 옵티마이저의 실행 계획도 확인 해보았지만 커버링 인덱스는 정상적으로 사용 하고 있었습니다.
+
   <img width="250" height="50" src="https://github.com/user-attachments/assets/1c30f006-9aac-4364-956b-a8571791a08a">
   <img width="250" height="50" src="https://github.com/user-attachments/assets/4883b6c5-cb23-4000-9bd0-576decf96592">
 
