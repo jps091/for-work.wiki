@@ -16,8 +16,8 @@ Mysql 에서는 기본적으로  Repeatable-Read 수준의 격리 수준을 제�
 
 Repeatable-Read와는 다르게 가장 최근에 커밋된 데이터에 대해서 slect를  합니다. 여기서 추가적으로 베타적 잠금을 걸기 때문에 Phantom Read, Lost Update 문제를 예방할 수 있습니다. 
 
-- 여기서 주의할 점은 slect for update는 선택한 컬럼에 대해서만 x-lock을 지니고 있기때문에 팬텀리드를 완전히 막을순 없다.
-- 아래의 쿼리에서 결과로 나온 id = 10 이상의 USER 레코드에 대해 베타적 잠금을 걸지만 이후에 id가 10 이상인 데이터 삽입은 가능 하기 때문이다.
+- 여기서 주의할 점은 slect for update는 선택한 컬럼에 대해서만 x-lock을 지니고 있기때문에 팬텀리드를 완전히 막을순 없습니다.
+- 아래의 쿼리에서 결과로 나온 id = 10 이상의 USER 레코드에 대해 베타적 잠금을 걸지만 이후에 id가 10 이상인 데이터 삽입은 가능 하기 때문입니다.
 
 ```java
 
@@ -25,13 +25,7 @@ SLECT * FROM USERS WHERE id > 10 FOR UPDATE;
 ```
 
 - x-lock을 지니고 있기 때문에 동시성 문제를 해결 해주지만 그만큼 다른 TX의 대기 시간도 길어지기 때문에 상황에 맞게 고려 해서 사용 해야 합니다.
-- 따라서 무조건 SLECT FOR UPDATE를 사용 하기 보단 가능하면 WHERE 조건을 넣고 UPDATE 구문을 실행 하는 것도 방법이 될수 있습니다.
-
-```java
-    @Lock(value = LockModeType.PESSIMISTIC_WRITE)
-    @Query("select r from ResumeEntity r where r.id IN (:resumeIds)")
-    List<ResumeEntity> findByIdsWithPessimisticLock(@Param("resumeIds") List<Long> resumeIds);
-```
+- 또한 외부 데이터베이스 서버 (ex:Redis)를 사용 하고 있다면 해당 서버의 응답이 느려지거나 장애가 생겼을 경우 mysql 서버에서도 락이 풀리지 않은 상태로 남아 있기 때문에 성능적 문제가 발생할 수 있는 점을 고려 해야 합니다.
 
 ---
 
