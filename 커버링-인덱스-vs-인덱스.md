@@ -2,16 +2,16 @@
 
 **1 문제** **인식**
 
-Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루었지만, 큰 부하 테스트도 진행 하였는데 생각보다 빠르지 않다는 것을 발견 하였습니다.
+Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루었지만, 기존 9개의 컬럼을 select절에 사용하는 점에 대해 개선 필요성 느꼈습니다.
+```sql
+SELECT title, id, price, thumbnailImageUrl,
+       salesQuantity, field, level, status, registeredAt
 
-- 총 7만건의 요청을 처리하는데 걸린 시간 1192ms , TPS 약 800
+```
 
-<img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/9a27d80e-f705-42e5-8db1-ab401c7ebb99">
-<img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/59dcec2c-a0f8-4e33-be59-8502a00b36aa">
-<img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/9db171ca-de58-4c1d-9099-85a4cbcab331">
+***
 
-
-- Query DSL의 Projections를 활용해서 필요한 컬럼만 가져 오기로 하였고, 컬럼의 수가 많이 줄어들어서 커버링 인덱스도 도입 하였습니다. 여기서 텍스트 같은 데이터의 양이 많은 컬럼을 가져 오지 않고 커버링 인덱스까지 적용 하니 당연히 성능 향상이 이뤄질 것이라고 생각 하였습니다.
+Query DSL의 Projections를 활용해서 필요한 컬럼만 가져 오기로 하였고, 컬럼의 수가 많이 줄어들어서 커버링 인덱스도 도입 하였습니다. 여기서 텍스트 같은 데이터의 양이 많은 컬럼을 가져 오지 않고 커버링 인덱스까지 적용 하니 당연히 성능 향상이 이뤄질 것이라고 생각 하였습니다.
 
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/92d5fec4-e910-4887-9d94-0a0b68dad071">
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/c9394e88-da45-472d-a3ef-5bc099280452">
@@ -49,18 +49,6 @@ Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루�
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/075f7c79-dce1-42fb-96e4-c6ddb2ecde17">
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/b22d89ba-a412-45d9-8749-fab481db8d1d">
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/1342465b-ebc9-44ff-8f58-8ecfb4b8c536">
-
-
-***
-
-### 최종 측정 결과
-
-
-  | TPS | 평균 소요 시간(ms)
--- | -- | --
-1차 (다수의 컬럼) | 810 | 1192
-2차 (커버링인덱스,SQL 3번) | 790 | 1258
-3차 (필요한 컬럼) | 950 | 989
 
 
 
