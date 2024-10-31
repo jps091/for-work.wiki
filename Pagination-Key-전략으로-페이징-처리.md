@@ -20,7 +20,7 @@
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/b7a50dad-bab4-4c01-9238-382971f50cd6">
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/cb6a3110-362f-46c2-832c-c9b03ee38d0b">
 
-`Offset` 을 사용 하지 않아 완벽하게 동일한 조건의 비교라고 할 순 없지만 API 처리 평균 소요 시간이 `11764ms` -> `12ms` `약 980`배 시간 단축이 되었습니다.
+완벽하게 동일한 조건의 비교라고 할 순 없지만 API 처리 평균 소요 시간이 `11764ms` -> `12ms` `약 980`배 시간 단축이 되었습니다.
 
 
 
