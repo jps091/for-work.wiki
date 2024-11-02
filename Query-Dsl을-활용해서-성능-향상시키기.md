@@ -4,7 +4,7 @@
 
 ### ✔ join fetch 가 해결 방안이 될 수 있을까?
 
-`join fetch`를 사용하더라도 결국  `resumeEntity`와 `thumbnailImageEntity` 엔티티의 필드를 비지니스 로직에서 사용을 하게 된다면 결국 별도의 `쿼리`가 생성되고 `모든 컬럼`을 가져 오기때문에 장점이 없다고 말할 수 있습니다.
+`join fetch`를 사용하더라도 결국  `resumeEntity`와 `thumbnailImageEntity` 엔티티의 필드를 비지니스 로직에서 사용을 하게 된다면 결국 별도의 `쿼리`가 생성되고 `모든 컬럼`을 가져오기 때문에 장점이 없다고 말할 수 있습니다.
 
 - 단 `resumeEntity`와 `thumbnailImageEntity` 엔티티의 필드를 비지니스 로직에서 사용하지 않는다면 `N+1` 문제 방지
 
