@@ -29,7 +29,7 @@
     }
 ```
 
-`성능 측정 결과` [이전 포스팅](https://github.com/jps091/for-work/wiki/%EC%BB%A4%EB%B2%84%EB%A7%81-%EC%9D%B8%EB%8D%B1%EC%8A%A4-vs-%EC%9D%B8%EB%8D%B1%EC%8A%A4)에서 결과와 나온 거의 비슷한 것을 알 수 있었습니다. **(947tps, 987ms)**
+5번의 평균 `성능 측정 결과` [이전 포스팅](https://github.com/jps091/for-work/wiki/%EC%BB%A4%EB%B2%84%EB%A7%81-%EC%9D%B8%EB%8D%B1%EC%8A%A4-vs-%EC%9D%B8%EB%8D%B1%EC%8A%A4)에서 결과와 나온 거의 비슷한 것을 알 수 있었습니다. **(947tps, 987ms)**
 
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/9731b531-3774-4fd7-b494-62a74e8b9e49">
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/8b53a524-baba-4022-b1b1-c077d857b752">
@@ -47,7 +47,7 @@
     }
 ```
 
-`성능 측정 결과` **Redis 사용 (947tps, 987ms) → Caffeine (1050tps, 872ms)** `약 13%`의 `성능 향상`을 경험할 수 있었습니다.
+5번의 평균 `성능 측정 결과` **Redis 사용 (947tps, 987ms) → Caffeine (1050tps, 872ms)** `약 13%`의 `성능 향상`을 경험할 수 있었습니다.
 
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/625e7b47-5082-4393-b62b-af1155d19e45">
 <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/15e9f215-24f1-4a2f-8c44-291fde40b7d7">
