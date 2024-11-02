@@ -1,6 +1,6 @@
 결론부터 말씀 드리면 커버링 인덱스 보다 일반적인 멀티 컬럼 인덱스를 사용 하는 것이 성능적으로 더 좋았고 해당 이유를 분석 하였습니다.
 
-**1 문제** **인식**
+### 문제 인식
 
 Offset을 사용 하지 않는 전략으로 1차적인 성능 향상을 이루었지만, 기존 9개의 컬럼을 select절에 사용하는 점에 대해 개선 필요성 느꼈습니다.
 ```sql
@@ -11,17 +11,30 @@ SELECT title, id, price, thumbnailImageUrl,
 
 ***
 
-Query DSL의 Projections를 활용해서 필요한 컬럼만 가져 오기로 하였고, 컬럼의 수가 많이 줄어들어서 커버링 인덱스도 도입 하였습니다. 여기서 텍스트 같은 데이터의 양이 많은 컬럼을 가져 오지 않고 커버링 인덱스까지 적용 하니 당연히 성능 향상이 이뤄질 것이라고 생각 하였습니다.
+**1. 시도 방안**
 
- <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/92d5fec4-e910-4887-9d94-0a0b68dad071">
+Query DSL의 Projections를 활용해서 필요한 컬럼(5개)만 가져 오기로 하였고, 이를 통해서 1번의 쿼리로 최종 결과를 가져올 수 있게 로직을 구성하여 성능측정을 하였습니다.
+- 썸네일 이미지의 테이블의 총 레코드 개수는 6개로 매우 적으며, 해당 레코드를 조인해서 가져오는 방식입니다.
+
+```sql 
+# 5개 컬럼
+SELECT resumeId, price, filed, level, ti.url 
+FROM sales_posts
+JOIN thumbnail_images ti ON ti.id = sales_posts.thumb_id; #조인
+```
+ <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/075f7c79-dce1-42fb-96e4-c6ddb2ecde17">
+ <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/b22d89ba-a412-45d9-8749-fab481db8d1d">
+ <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/1342465b-ebc9-44ff-8f58-8ecfb4b8c536">
+
+5번의 테스트 평균 약 940TPS, 991ms 결과가 나왔습니다.
+
+**2. 시도 방안**
+
+1번 시도 방안에서 5개의 컬럼중 4개의 컬럼을 가져오는 쿼리를 사용하고 커버링 인덱스를 도입하였습니다. 그리고 나머지 썸네일 이미지 테이블의 1개의 컬럼은 뒷단 로직에서 추가로 쿼리를 실행하여 2번에 걸쳐서 최종 결과를 가져오는 방식을 시도 하였습니다.
+
+ <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/88c14cfd-23fd-4845-98b0-080d3db11333">
  <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/c9394e88-da45-472d-a3ef-5bc099280452">
- <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/66644f03-d466-47c7-8e87-c1515472410b">
-
-
-- 하지만 오히려 성능이 약간이지만 더 안 좋아진 것을 확인할 수가 있었고, 오히려 빨간점에 해당하는 쿼리는 타임아웃이 발생하는 상황도 일어 났습니다. 
-
-  <img width="400" height="50" alt="image" src="https://github.com/user-attachments/assets/9a4c17e5-3d1a-401e-b756-f8453581fa01">
-
+ <img width="173" alt="image" src="https://github.com/user-attachments/assets/bfee41e6-445f-4b3e-8789-5862dc81d5fd">
 
 - 해당 테스트가 제대로 커버링 인덱스를 타는지 EXPLAIN 을 통해 옵티마이저의 실행 계획도 확인 해보았지만 커버링 인덱스는 정상적으로 사용 하고 있었습니다.
 
