@@ -1,10 +1,11 @@
 ### 1.1 문제 인식
 
 프로젝트 개발 과정에서 `2백만 건`의 더미 데이터를 넣어서 전체적인 성능 테스트를 진행하였고, 페이징 처리 과정에서 `SQLTransientConnectionException`으로 인한 조회 실패와 그로 인한 병목이 생겨서 성능의 저하를 발견하였습니다.
-- `offset = 1000, limit = 10, count(*)` 으로 다양한 검색 조건과 정렬 조건을 넣어서 테스트를 진행 해 본 결과 `총 150`번의 아주 적은 API 호출 회수임에도 불구하고 안 좋은 성능을 보여 줬습니다.(11,764ms)
+- `offset = 1000, limit = 10, count(*)` 으로 다양한 검색 조건과 정렬 조건을 넣어서 테스트를 진행 해 본 결과 `총 150`번의 아주 적은 API 호출 회수임에도 불구하고 안 좋은 성능을 보여 줬습니다.(11,764ms)<br>
 
-<img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/13ab7c3c-d6b7-47f7-a422-b463014b217f">
-<img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/794b136b-0bc1-494b-aa47-a3427ee10371">
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/89bc7f0d-92f3-40c7-86ea-f33635d02834"><br>
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/13ab7c3c-d6b7-47f7-a422-b463014b217f">
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/794b136b-0bc1-494b-aa47-a3427ee10371">
 
 ***
 
@@ -57,7 +58,13 @@ offset=N은 `1~N` 개의 데이터를 전부 읽고, `limit` 개수만큼 결과
 
 ### 1.4 결론 및 주의할 점
 
-완벽하게 동일한 조건의 비교라고 할 순 없지만 `API 처리 평균 소요 시간`이 `11764ms` -> `12ms` `약 980`배 시간 단축이 되었습니다. 성능으로만 보면 Pagination Key이 무조건 좋은 거 같지만 `고려해야 할 점`이 있습니다. Pagination Key 컬럼에는 반드시 인덱스를 걸어야 하기 때문에 `복잡한 검색 조건의 쿼리` 이거나, `이미 인덱스가 많아서 더 이상 인덱스를 추가 할 수 없다면` Pagination Key 방식을 고려해야합니다.
+완벽하게 동일한 조건의 비교라고 할 순 없지만 `API 처리 평균 소요 시간`이 `11764ms` -> `12ms` `약 980`배 시간 단축이 되었습니다. 
+
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/d7051c4b-4a7e-4cfb-82be-0977652250bb">
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/6e15519e-d8de-4258-8b8d-fbf2b4cec88d">
+
+
+성능으로만 보면 Pagination Key이 무조건 좋은 거 같지만 `고려해야 할 점`이 있습니다. Pagination Key 컬럼에는 반드시 인덱스를 걸어야 하기 때문에 `복잡한 검색 조건의 쿼리` 이거나, `이미 인덱스가 많아서 더 이상 인덱스를 추가 할 수 없다면` Pagination Key 방식을 고려해야합니다.
 
 
 
