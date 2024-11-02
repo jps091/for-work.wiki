@@ -2,7 +2,7 @@
 
 ---
 
-### Repeatable-Read
+### Non-Locking Consistent Read
 
 Mysql 에서는 기본적으로  `Repeatable-Read` 수준의 격리 수준을 제공 합니다.  같은 Tx(트랜잭션) 내에서 SELECT를 반복적으로 하더라도 같은 결과를 보장 합니다. 해당 문제를 Lock을 걸어서 해결할 수도 있지만 그렇게 된다면 다른 Tx까지 영향을  끼쳐 성능 저하 문제가 발생할 수도 있기 때문에 Mysql에서는 `Non-Locking Consistent Read(MVCC)` 기법을 활용 합니다.
 
