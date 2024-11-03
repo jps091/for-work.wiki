@@ -46,9 +46,9 @@ FROM sales_posts
 JOIN thumbnail_images ti ON ti.id = sales_posts.thumb_id;
 ```
 
- <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/88c14cfd-23fd-4845-98b0-080d3db11333">
- <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/c9394e88-da45-472d-a3ef-5bc099280452">
- <img width="250" height="150" alt="image" src="https://github.com/user-attachments/assets/bfee41e6-445f-4b3e-8789-5862dc81d5fd">
+ <img width="200" height="150" alt="image" src="https://github.com/user-attachments/assets/2b6728c4-6e14-46eb-b1c4-749eacee9bfc">
+ <img width="200" height="150" alt="image" src="https://github.com/user-attachments/assets/c9394e88-da45-472d-a3ef-5bc099280452">
+ <img width="200" height="150" alt="image" src="https://github.com/user-attachments/assets/bfee41e6-445f-4b3e-8789-5862dc81d5fd">
 
 - **5번의 테스트 평균 결과** 약 `824TPS`, `1192ms` 결과가 나왔고 첫번째 시도 방법보다 `성능 저하`가 나타났습니다.
 - 해당 테스트가 제대로 커버링 인덱스를 타는지 `EXPLAIN` 을 통해 `옵티마이저의 실행 계획`도 확인 해보았지만 커버링 인덱스는 정상적으로 사용 하고 있었습니다.
