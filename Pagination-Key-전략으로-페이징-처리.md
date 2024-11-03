@@ -49,7 +49,7 @@ offset=N은 `1~N` 개의 데이터를 전부 읽고, `limit` 개수만큼 결과
     -- N회차
     SELECT *
     FROM sales_posts
-    WHERE (price = 10,000 AND id > lastID) OR price > 10,000 -- 데이터 누락 방지 조건
+    WHERE (price > 10,000) OR (price = 10,000 AND id > lastID) -- 데이터 누락 방지 조건
     ORDER BY price, id
     LIMIT 10;
     ```
