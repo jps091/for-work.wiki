@@ -2,7 +2,7 @@
 
 ### 문제 인식
 
-offset을 사용하지 않는 전략으로 1차적인 성능 향상을 이루었지만, `기존 9개의 컬럼`을 select절에 사용하는 점에 대해 개선 필요성 느꼈습니다.
+offset을 사용하지 않는 전략으로 성능 향상을 이루었지만, `기존 9개의 컬럼`을 select절에 사용하는 점에 대해 개선 필요성 느꼈습니다.
 ```sql
 SELECT title, id, price, thumbnailImageUrl,
        salesQuantity, field, level, status, registeredAt
