@@ -30,7 +30,7 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
 ```java
     @Retryable(
             value = {SocketTimeoutException.class, ConnectTimeoutException.class},
-            maxAttempts = 2,
+            maxAttempts = 1,
             backoff =  @Backoff(delay = 2000)
     )
 ```
