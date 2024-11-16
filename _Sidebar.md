@@ -10,6 +10,7 @@
  - [Query Dsl을 활용해서 성능 향상시키기](https://github.com/jps091/for-work/wiki/Query-Dsl%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%B4%EC%84%9C-%EC%84%B1%EB%8A%A5-%ED%96%A5%EC%83%81%EC%8B%9C%ED%82%A4%EA%B8%B0)
 
 ### ❗ 회고
+ - [서비스의 핵심 기능인 메일 발송 기능 비동기 관련 아키텍처 고민](https://github.com/jps091/for-work/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98-%ED%95%B5%EC%8B%AC-%EA%B8%B0%EB%8A%A5%EC%9D%B8-%EB%A9%94%EC%9D%BC-%EB%B0%9C%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EB%B9%84%EB%8F%99%EA%B8%B0-%EA%B4%80%EB%A0%A8-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EA%B3%A0%EB%AF%BC)
  - [도메인을 도입한 이유](https://github.com/jps091/for-work/wiki/%EB%8F%84%EB%A9%94%EC%9D%B8%EC%9D%84-%EB%8F%84%EC%9E%85%ED%95%9C-%EC%9D%B4%EC%9C%A0)
  - [@Retryable & LogTable 설계로 서비스 안정성 높이기](https://github.com/jps091/for-work/wiki/@Retryable-&-LogTable-%EC%84%A4%EA%B3%84%EB%A1%9C-%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%88%EC%A0%95%EC%84%B1-%EB%86%92%EC%9D%B4%EA%B8%B0)
  - [복잡한 검색 조건 처리 방법](https://github.com/jps091/for-work/wiki/%EA%B2%80%EC%83%89-%EC%A1%B0%EA%B1%B4-%EC%B2%98%EB%A6%AC-%EB%B0%A9%EB%B2%95)
