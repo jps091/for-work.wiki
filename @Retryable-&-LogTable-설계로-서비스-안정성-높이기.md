@@ -7,7 +7,7 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
 
 ### 결제 요청 멱등성 보장 하기
 동일한 결제 요청 즉 Post 요청에 대해 멱등성을 보장해야 결제 시스템의 안정성을 높일 수 있습니다. 따라서 결제에 대한 문자열 타입 requestId를 아래와 같은 패턴으로 만들어서 중복 결체 요청을 조기에 차단 하였습니다.
-- requestId = 현재 시간 (millis) / 5000 + "#" + userId + "-" + uuid 5자리
+- requestId = 현재 시간 (millis) / 5000 + "_" + userId + "-" + uuid 5자리
 ```java
     // 동일 유저가 5초 이내에 재 요청을 할 경우 예외 발생
     @Transactional(readOnly = true)
