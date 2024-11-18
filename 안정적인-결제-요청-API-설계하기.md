@@ -65,31 +65,6 @@ Transaction tx = Transaction.create(currentUser, body.getRequestId(), body.getPa
 
 ***
 
-### 메일 발송 재시도 & 로그 등록
-
-추후 서비스 운영중 고객이 발송한 메일에 대해 어떤 요청을 할 수 있으므로 메일 발송은 로그 테이블에 전송 및 실패에 대해 저장 하도록 하였습니다.
-
-```java
-    @Retryable(
-            value = { MailException.class, SocketTimeoutException.class, ConnectTimeoutException.class }
-            maxAttempts = 1,
-            backoff =  @Backoff(delay = 2000)
-    )
-    public void sendEmail(PurchaseResponse purchaseResponse){
-        try{
-            mailSender.send(purchaseResponse.getEmail(), title, content);
-            mailLogService.registerSuccessLog(purchaseResponse); // 성공시
-        }catch (Exception e){
-            log.error("send email fail orderId={}", purchaseResponse.getOrderId(), e);
-            mailLogService.registerFailLog(purchaseResponse, e); // 실패시
-            throw e;
-        }
-    }  
-```
-
-***
-
-
 ### 최종 흐름 및 정리
 
 <img width="900" height="450" alt="image" src="https://github.com/user-attachments/assets/2de832e6-20c2-48be-a09d-1c9f6e095261">
