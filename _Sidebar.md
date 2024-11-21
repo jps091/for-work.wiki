@@ -20,7 +20,7 @@
 - [@Transactional, AOP ](https://github.com/jps091/for-work/wiki/@Transactional,-AOP)
 
 ### ❗ 데이터베이스
-- [ERD 설계 방법](https://github.com/jps091/for-work/wiki/ERD-%EC%84%A4%EA%B3%84)
+- [ERD 설계 방법 : 명사, 비지니스 테이블 분류](https://github.com/jps091/for-work/wiki/ERD-%EC%84%A4%EA%B3%84)
 - [MVCC & SELECT FOR UPDATE](https://github.com/jps091/for-work/wiki/MVCC-&-SELECT-FOR-UPDATE)
 
 ### ❗ 테스트 코드
