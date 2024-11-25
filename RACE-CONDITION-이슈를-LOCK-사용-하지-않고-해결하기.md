@@ -57,7 +57,7 @@ public void syncRedisToDB(){
         log.info("No keys found [syncRedisToDB]");
         return;
     }
-		// key:value에서 값을 깨내면 무조건 값을 0으로 초기화 시킴
+    // key:value에서 값을 깨내면 무조건 값을 0으로 초기화 시킴
     Map<String, Integer> syncData = redisStringUtils.syncAndResetKeys(keys);
     syncData.forEach((key, quantity) -> {
         Long resumeId = Long.valueOf(key.split(":")[1]);
