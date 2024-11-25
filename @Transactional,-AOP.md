@@ -14,7 +14,7 @@
         log.info("login count={}", loginCount);
 
         if(isExceedMaxCount(loginCount)){
-		        // 임시 비밀번호 수정 메서드
+            // 임시 비밀번호 수정 메서드
             issueTemporaryPassword(user);
             initLoginAttemptCount(key);
             // 예외 발생!!
@@ -44,7 +44,7 @@
         log.info("login count={}", loginCount);
 
         if(isExceedMaxCount(loginCount)){
-		        // 임시 비밀번호 수정 메서드
+            // 임시 비밀번호 수정 메서드
             issueTemporaryPassword(user);
             initLoginAttemptCount(key);
             // 예외 발생!!
