@@ -30,7 +30,7 @@
                 
 ```
 
-### ✔ 실제 성능 측정 비교(Jmeter)
+### ✔ 실제 성능 측정 비교(1192ms -> 989ms)
 
 <img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/5cc04f9d-24de-4694-b60c-958abb36a17a">
 <img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/d1a3d429-9a2f-4093-8db5-26f3db14a794">
