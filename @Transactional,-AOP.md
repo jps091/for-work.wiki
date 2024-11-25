@@ -76,7 +76,7 @@
         log.info("login count={}", loginCount);
 
         if(isExceedMaxCount(loginCount)){
-		        // 별도의 Service에서 호출
+            // 별도의 Service에서 호출
             passwordInitializationService.issueTemporaryPassword(user);
             initLoginAttemptCount(key);
             
