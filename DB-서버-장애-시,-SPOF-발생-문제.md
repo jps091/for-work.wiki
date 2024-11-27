@@ -73,4 +73,4 @@ public class RoutingDataSource extends AbstractRoutingDataSource {
 <img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/fc1ed70d-c349-4c16-b1f3-8070e08f55de">
 
 
-기존 1대의 서버에서 모든 요청을 처리했다면, 레플리카를 도입해, 트래픽 분산 및 처리량 70TPS -> 101TPS 43% 개선 및 고가용성을 확보할 수 있었습니다.
+기존 1대의 서버에서 모든 요청을 처리했다면, 레플리카를 도입해, 트래픽 분산 및 처리량 **70TPS -> 101TPS 43%** 개선 및 고가용성을 확보할 수 있었습니다.
