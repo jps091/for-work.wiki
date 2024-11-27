@@ -41,13 +41,12 @@ GTID 방식은 소스 서버에 발생된 모든 트랜잭션이 소스 서버�
 **비동기 동기화 방식**
 
 소스 서버는 레플리카 서버에 발생한 이벤트 전파하기 이전에 자신의 데이터파일에 변경 내역을 커밋을 진행합니다.<br><br>
-
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/e9a78de2-cd62-4890-b5ef-6677f94da80f">
 
 
 **반동기 동기화 방식**
 
-전파한 이벤트가 레플리카 서버 Relay-Log 파일에 write 되고 ack 신호를 받으면 소스 서버는 변경 내역을 커밋 합니다. 여기서 레플리카의 데이터 파일에 커밋 되는 시점까지가 아니라 로그파일에 write 하는 시점을 기준으로 해서 반동기 방식이라고 합니다. 
+전파한 이벤트가 레플리카 서버 Relay-Log 파일에 write 되고 ack 신호를 받으면 소스 서버는 변경 내역을 커밋 합니다. 여기서 레플리카의 데이터 파일에 커밋 되는 시점까지가 아니라 로그파일에 write 하는 시점을 기준으로 해서 반동기 방식이라고 합니다.<br><br>
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/ec977a80-9d30-4275-845f-59306ade7801">
 
 ---
