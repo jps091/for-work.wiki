@@ -41,6 +41,7 @@ GTID 방식은 소스 서버에 발생된 모든 트랜잭션이 소스 서버�
 **비동기 동기화 방식**
 
 소스 서버는 레플리카 서버에 발생한 이벤트 전파하기 이전에 자신의 데이터파일에 변경 내역을 커밋을 진행합니다.<br><br>
+
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/e9a78de2-cd62-4890-b5ef-6677f94da80f">
 
 
