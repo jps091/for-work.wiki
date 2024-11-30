@@ -4,7 +4,7 @@
 
 ```sql
 
--- 기존 쿼리 총 11개의 컬럼
+-- 기존 쿼리 총 10개의 컬럼
 SELECT id, price, ti.thumbnailImageUrl,modified_at
        salesQuantity, field, level, status, registered_at
 JOIN resumes re on re.resume_id = sales_posts.resume_id 
