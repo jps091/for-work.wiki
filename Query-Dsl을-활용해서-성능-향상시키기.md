@@ -2,6 +2,17 @@
 
 기존에 `Entity`에 필요한 데이터가 존재하지 않을 경우, `Jpql`의 `join fetch`를 사용해 데이터를 가져와 객체에 값을 바인딩하여 `Response`를 생성하는 방식으로 로직을 구성했습니다. 하지만, 다른 `Entity`에서 하나의 데이터만 필요한 경우에도 전체 테이블의 모든 열을 조회하게 되어 **불필요한 네트워크 트래픽**이 발생하고, 이는 **성능 저하**로 이어질 수 있다는 문제를 발견했습니다.
 
+```sql
+
+-- 기존 쿼리 총 11개의 컬럼
+SELECT id, price, ti.thumbnailImageUrl,modified_at
+       salesQuantity, field, level, status, registered_at
+JOIN resumes re on re.resume_id = sales_posts.resume_id 
+JOIN thumbnail_images ti ON ti.id = sales_posts.thumb_id;
+ORDER BY resume_id
+
+```
+
 ### ✔ join fetch 가 해결 방안이 될 수 있을까?
 
 `join fetch`를 사용하더라도 결국  `resumeEntity`와 `thumbnailImageEntity` 엔티티의 필드를 비지니스 로직에서 사용을 하게 된다면 결국 별도의 `쿼리`가 생성되고 `모든 컬럼`을 가져오기 때문에 장점이 없다고 말할 수 있습니다.
