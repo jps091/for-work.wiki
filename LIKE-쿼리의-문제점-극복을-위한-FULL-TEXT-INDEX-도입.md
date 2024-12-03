@@ -3,6 +3,8 @@
 
 Full text search를 활용하기 위해선 해당 기능을 사용하고자 하는 컬럼에 `Full-text index`를 먼저 설정해줘야한다.
 
+---
+
 ### 1. Full-Text Index 설정하기
 
 ```sql
@@ -164,6 +166,8 @@ SELECT COUNT(*) FROM `resumes` WHERE MATCH(`description`) AGAINST('react*' IN BO
 - 1차 : 2.5초
 - 2차 : 2.5초
 - 3차 : 2.5초
+
+---
 
 ### 5. 결론
 
