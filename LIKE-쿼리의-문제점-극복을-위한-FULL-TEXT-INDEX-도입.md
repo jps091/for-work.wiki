@@ -3,7 +3,7 @@
 
 Full text search를 활용하기 위해선 해당 기능을 사용하고자 하는 컬럼에 `Full-text index`를 먼저 설정해줘야한다.
 
-### Full-Text Index 설정하기
+### 1. Full-Text Index 설정하기
 
 ```sql
 CREATE FULLTEXT INDEX {인덱스 이름} ON {테이블} ({컬럼}); -- built in parser 사용
@@ -29,7 +29,7 @@ SELECT * FROM information_schema.innodb_ft_index_table;
 
 ---
 
-## 🔨 Full-Text search 사용하기
+###  2. Full-Text search 사용하기
 
 이제 Index가 설정되었으니, Full-Text Search의 쿼리 문법에 대해서 알아보도록 하자.
 
@@ -39,7 +39,7 @@ SELECT * FROM information_schema.innodb_ft_index_table;
 2. Boolean 모드 검색
 3. 쿼리 확장 검색
 
-### 1. 자연어 검색
+**자연어 검색**
 
 > 💡 자연어 검색은 특정 단어가 포함된 것은 조회할 수 없고, 어절이 정확히 일치해야 검색이 된다.
 > 
@@ -57,7 +57,7 @@ SELECT * FROM book WHERE MATCH(name) AGAINST('이름' IN NATURAL LANGUAGE MODE);
 SELECT * FROM book WHERE MATCH(name) AGAINST('이름 역사');
 ```
 
-### 2. Boolean 모드 검색
+**Boolean 모드 검색**
 
 1) '이름'이라는 어절이 정확히 포함된 데이터 조회
 
@@ -85,7 +85,7 @@ SELECT * FROM book WHERE MATCH(name) AGAINST('이름* +소설' IN BOOLEAN MODE);
 
 ---
 
-## 📒 중지 단어 설정
+### 3. 중지 단어 설정
 
 위 내용들을 통해서 Full-Text Search 의 동작 방식과 사용법에 대해서 알아보았다.
 
@@ -117,7 +117,7 @@ CREATE FULLTEXT INDEX {인덱스 이름} ON {테이블} ({컬럼});
 
 ---
 
-## ⚡ 실제 적용 및 성능 테스트
+### 4. 실제 적용 및 성능 테스트
 
 > forwork 프로젝트에 실제 적용을 하고 테스트를 진행 하였습니다. 더미 데이터 1백만건을 넣고 100개 정도의 description 컬럼에 java, reactXX  키워드가 포함되게 레코드를 수정하였다.
 > 
@@ -165,7 +165,7 @@ SELECT COUNT(*) FROM `resumes` WHERE MATCH(`description`) AGAINST('react*' IN BO
 - 2차 : 2.5초
 - 3차 : 2.5초
 
-### 🧐 결론
+### 5. 결론
 
 위 테스트를 진행해본 결과, Full-text search가 좀 더 빠른 성능을 보여주는 것으로 확인이 되었다.
 
