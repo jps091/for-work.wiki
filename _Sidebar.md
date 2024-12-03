@@ -25,7 +25,7 @@
 - [MVCC & SELECT FOR UPDATE](https://github.com/jps091/for-work/wiki/MVCC-&-SELECT-FOR-UPDATE)
 - [레플리카 도입으로 고가용성 확보 및 트래픽 분산](https://github.com/jps091/for-work/wiki/DB-%EC%84%9C%EB%B2%84-%EC%9E%A5%EC%95%A0-%EC%8B%9C,-SPOF-%EB%B0%9C%EC%83%9D-%EB%AC%B8%EC%A0%9C)
 - [LIKE 쿼리의 문제점](https://github.com/jps091/for-work/wiki/LIKE-%EB%AC%B8%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-%EA%B2%80%EC%83%89-%EA%B8%B0%EB%8A%A5)
-- [LIKE 대안 FULL TEXT INDEX](https://github.com/jps091/for-work/wiki/LIKE-%EC%BF%BC%EB%A6%AC%EC%9D%98-%EB%AC%B8%EC%A0%9C%EC%A0%90-%EA%B7%B9%EB%B3%B5%EC%9D%84-%EC%9C%84%ED%95%9C-FULL-TEXT-INDEX-%EB%8F%84%EC%9E%85)
+- [LIKE 쿼리의 대안 방안 FULL TEXT INDEX](https://github.com/jps091/for-work/wiki/LIKE-%EC%BF%BC%EB%A6%AC%EC%9D%98-%EB%AC%B8%EC%A0%9C%EC%A0%90-%EA%B7%B9%EB%B3%B5%EC%9D%84-%EC%9C%84%ED%95%9C-FULL-TEXT-INDEX-%EB%8F%84%EC%9E%85)
 
 ### ❗ 테스트 코드
  - [테스트 코드 작성 방법](https://github.com/jps091/for-work/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-%EB%B0%A9%EB%B2%95)
