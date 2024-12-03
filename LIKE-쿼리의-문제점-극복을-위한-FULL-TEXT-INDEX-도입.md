@@ -122,7 +122,7 @@ CREATE FULLTEXT INDEX {인덱스 이름} ON {테이블} ({컬럼});
 > forwork 프로젝트에 실제 적용을 하고 테스트를 진행 하였습니다. 더미 데이터 1백만건을 넣고 100개 정도의 description 컬럼에 java, reactXX  키워드가 포함되게 레코드를 수정하였다.
 > 
 
-### 1) 'java' 검색하기
+**1) 'java' 검색하기**
 
 1. LIKE 문
 
@@ -143,7 +143,7 @@ SELECT COUNT(*) FROM `resumes` WHERE MATCH(`description`) AGAINST('java' IN BOOL
 - 2차 : 3.6초
 - 3차 : 3.4초
 
-### 2) 'react' 검색하기
+**2) 'react' 검색하기**
 
 1. LIKE 문
 
