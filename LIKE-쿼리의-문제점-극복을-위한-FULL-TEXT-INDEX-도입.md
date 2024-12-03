@@ -18,9 +18,7 @@ CREATE FULLTEXT INDEX {인덱스 이름} ON {테이블} ({컬럼}) WITH PARSER n
 
 `이력서 판매글의 설명`이라는 컬럼 특성상 `특정 기술 중심의 키워드`가 반드시 포함될 테고 사용자들은 자신의 원하는 키워드 위주로 검색을 한다고 판단하였다. `ngram parser`를 적용해서 유사한 검색 키워드를 입력하더라도 결과가 나오게 하면 좋겠지만 너무 과도한 인덱스 생성이라고 판단하였고 아래에서 설명하는 `Boolean Mode` `*`를 활용해서 충분히 커버가 가능할 것이라고 판단하여 **`Built in parser`를 도입하기로 결정하였다.**
 
-### Full-Text Index의 모습
-
-위에서 생성한 샘플 테이블에 Full-Text index를 설정하고, 어떻게 Index 데이터가 이루어지는 지 확인해보도록 하자.
+**Full-Text Index의 모습**
 
 ```sql
 SET GLOBAL innodb_ft_aux_table = 'index_test/book'; # {db명/table명}
@@ -121,7 +119,7 @@ CREATE FULLTEXT INDEX {인덱스 이름} ON {테이블} ({컬럼});
 
 ## ⚡ 실제 적용 및 성능 테스트
 
-> forwork 프로젝트에 실제 적용을 하고 테스트를 진행 하였습니다. 더미 데이터 1백만건을 넣고 100개 정도의 description 컬럼에 java, reactXX  키워드가 포함되게 레코드를 수정하였습니다.
+> forwork 프로젝트에 실제 적용을 하고 테스트를 진행 하였습니다. 더미 데이터 1백만건을 넣고 100개 정도의 description 컬럼에 java, reactXX  키워드가 포함되게 레코드를 수정하였다.
 > 
 
 ### 1) 'java' 검색하기
