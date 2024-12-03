@@ -117,56 +117,54 @@ CREATE FULLTEXT INDEX {인덱스 이름} ON {테이블} ({컬럼});
 
 ### 4. 실제 적용 및 성능 테스트
 
-> forwork 프로젝트에 실제 적용을 하고 테스트를 진행 하였습니다. 더미 데이터 1백만건을 넣고 100개 정도의 description 컬럼에 java, reactXX  키워드가 포함되게 레코드를 수정하였습니다.
-> 
+forwork 프로젝트에 실제 적용을 하고 테스트를 진행 하였습니다. 더미 데이터 1백만건을 넣고 100개 정도의 description 컬럼에 java, reactXX  키워드가 포함되게 레코드를 수정하였습니다. reactXX 같은 경우는 react를 키워드로 검색을 진행 했을때 테스트를 진행 하려고 하였습니다.
 
-**1) 'java' 검색하기**
-
-1. LIKE 문
-
-```sql
-SELECT count(*) FROM `resumes` WHERE `description` LIKE '%java%';
+MATCH, AGAINST 같은 기능은 JPQL, Query DSL에서 지원을 하지 않기 때문에 native 쿼리 작성을 위해 MyBatis를 도입 하여 XML 파일에 쿼리를 작성하였습니다.
+- SELECT COUNT(*) FROM `resumes` WHERE MATCH(`description`) AGAINST('textCond' IN BOOLEAN MODE)
+```xml
+<select id="searchByText" resultType="SalesPostSearchDto">
+    SELECT resume_id, field, level, price
+    FROM resumes
+    <where>
+    <if test="textCond != null and textCond != ''">
+        MATCH(description) AGAINST(CONCAT(#{textCond}, '*') IN BOOLEAN MODE)
+    </if>
+    </where>
+    ORDER BY resume_id DESC
+    LIMIT #{pageSize} OFFSET #{offset}
+</select>
+```
+- SELECT count(*) FROM `resumes` WHERE `description` LIKE '%textCond%';
+```xml
+<select id="searchByTextWithLike" resultType="SalesPostSearchDto">
+    SELECT resume_id, field, level, price
+    FROM resumes
+    <where>
+        <if test="textCond != null and textCond != ''">
+            description LIKE CONCAT('%', #{textCond}, '%')
+        </if>
+    </where>
+    ORDER BY resume_id DESC
+    LIMIT #{pageSize} OFFSET #{offset}
+</select>
 ```
 
-- 1차 : 4.2초
-- 2차 : 4.5초
-- 3차 : 4.4초
-1. MATCH AGAINST 문
+  | 1차 | 2차 | 3차 | 4차 | 평균
+-- | -- | -- | -- | -- | --
+LIKE 쿼리 | 394 | 352 | 367 | 386 | 374.7ms
+FULL TEXT INDEX 쿼리 | 51 | 18 | 23 | 44 | 34ms
 
-```sql
-SELECT COUNT(*) FROM `resumes` WHERE MATCH(`description`) AGAINST('java' IN BOOLEAN MODE);
-```
 
-- 1차 : 3.4초
-- 2차 : 3.6초
-- 3차 : 3.4초
-
-**2) 'react' 검색하기**
-
-1. LIKE 문
-
-```sql
-SELECT count(*) FROM `resumes` WHERE `description` LIKE '%react%';
-```
-
-- 1차 : 4.6초
-- 2차 : 4.5초
-- 3차 : 4.3초
-1. MATCH AGAINST 문
-- (boolean mode의 `*` 를 테스트 하기 위해 reactXX를 대상으로 진행)
-
-```sql
-SELECT COUNT(*) FROM `resumes` WHERE MATCH(`description`) AGAINST('react*' IN BOOLEAN MODE);
-```
-
-- 1차 : 2.5초
-- 2차 : 2.5초
-- 3차 : 2.5초
+<!-- notionvc: 4a76042e-73b7-4e59-9c54-29b95bf82b50 -->
+<img width="500" height = "100" alt="image" src="https://github.com/user-attachments/assets/cc95cafe-303a-48bb-8515-725495d17f77">
+<img width="500" height = "100" alt="image" src="https://github.com/user-attachments/assets/d84cd401-fbd2-40bc-9f3e-38b654178010">
+<img width="500" height = "100" alt="image" src="https://github.com/user-attachments/assets/a2b78889-5933-4596-8a34-fc196d4a4350">
+<img width="500" height = "100" alt="image" src="https://github.com/user-attachments/assets/bc8273dd-e3fa-47ad-80e7-209698a3a240">
 
 ---
 
 ### 5. 결론
 
-위 테스트를 진행해본 결과, Full-text search가 좀 더 빠른 성능을 보여주는 것으로 확인이 되었다.
+위 테스트를 진행해 본 결과, `Full-text search`의 처리 속도가 `약 11배` 정도 빠른 것을 확인했습니다. 어느정도의 속도 향상은 예상은 했지만 생각보다 많은 차이가 났음을 알 수 있었습니다.
 
-또, Full-text search의 경우 Full-text index를 타기 때문에 검색어에 따라서 성능이 달라지는 모습을 보여주었는데, LIKE문의 경우엔 무조건 풀스캔을 해야하다보니 검색어에 무관하게 비슷한 성능을 보여주는 것 또한 확인할 수 있었다.
+`LIKE`문의 한계를 극복하고 `Mysql`이 제공해 주는 기능만으로 사용자에 경험을 증가시킬 수 있었습니다. 추후 기회가 된다면 `ELK`를 도입해서 고도화를 진행해야겠다고 생각했습니다.
