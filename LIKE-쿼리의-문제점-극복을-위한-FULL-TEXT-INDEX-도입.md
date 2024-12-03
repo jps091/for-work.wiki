@@ -2,7 +2,7 @@
 > 
 
 Full text search를 활용하기 위해선 해당 기능을 사용하고자 하는 컬럼에 `Full-text index`를 먼저 설정해야합니다.
-
+- 이전 포스팅 LIKE 쿼리의 문제점은 [여기](https://github.com/jps091/for-work/wiki/LIKE-%EB%AC%B8%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-%EA%B2%80%EC%83%89-%EA%B8%B0%EB%8A%A5)를 클릭 해주세요.
 ---
 
 ### 1. Full-Text Index 설정하기
