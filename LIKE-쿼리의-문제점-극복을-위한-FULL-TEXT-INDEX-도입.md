@@ -33,11 +33,10 @@ SELECT * FROM information_schema.innodb_ft_index_table;
 
 ###  2. Full-Text search 사용하기
 
-아래의 3가지의 검색 방식을 사용할 수 있습니다.
+아래의 2가지의 검색 방식을 사용할 수 있습니다.
 
 1. 자연어 검색
 2. Boolean 모드 검색
-3. 쿼리 확장 검색
 
 **자연어 검색**
 
