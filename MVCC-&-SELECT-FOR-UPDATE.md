@@ -31,7 +31,7 @@ SLECT * FROM USERS WHERE id > 10 FOR UPDATE;
 
 ### JPA Optimistic Lock
 
-Mysql에서는 긍정적 락이라는 개념은 존재하지 않습니다. 단지 `SELECT FOR UPDATE` 를 사용하지 않으면 `SELECT`를 해서 `UPDATE`를 하는 순간에 x-lock을 획득 합니다. 그렇다면 JPA에서 제공하는 `Optimistic Lock`은 무엇인지 알아보았습니다.
+`Optimistic Lock`은 `SELECT FOR UPDATE` 를 사용하지 않고 `UPDATE`를 하는 순간에 x-lock을 획득 합니다. 그렇다면 JPA에서 제공하는 `Optimistic Lock`의 동작 흐름을 알아보겠습니다.
 
 ```sql
 UPDATE stock 
