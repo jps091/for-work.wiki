@@ -43,13 +43,20 @@ offset=N은 `1~N` 개의 데이터를 전부 읽고, `limit` 개수만큼 결과
 2. `정렬 기준`이 되는 컬럼이 Pagination Key 컬럼에 해당됩니다. 
 - 정렬으로 사용되는 컬럼에는 반드시 데이터를 `식별할 수 있는 컬럼`이 포함되어야 합니다.
 - 만약 정렬 기준 컬럼이 2개 이상이라면 해당 컬럼에 대해 `복합 인덱스`를 설정해야 내부적으로 정렬이 발생하지 않습니다.
-- 위에 쿼리처럼 N 회차 쿼리를 진행한다면 `데이터 누락`이 발생할 수도 있기 때문에 `WHERE 조건`을 추가해야 합니다. 만약 아래의 쿼리에서 price > 10,000 조건만 사용한다면 가격이 10,000 인 중복된 레코드는 데이터 누락이 발생합니다.
+- 위에 쿼리처럼 N 회차 쿼리를 진행한다면 key에 해당하는 레코드와 같은 가격인 레코드에 대해서 `데이터 누락`이 발생할 수도 있기 때문에 `WHERE 조건`을 추가해야 합니다. 만약 아래의 쿼리에서 price > {key.price} 조건만 사용한다면 가격이 같은 레코드는 데이터 누락이 발생합니다.
     
     ```sql
-    -- N회차
+    -- N회차 잘못된 쿼리
     SELECT *
     FROM sales_posts
-    WHERE (price > 10,000) OR (price = 10,000 AND id > lastID) -- 데이터 누락 방지 조건
+    WHERE (price > {key.price})
+    ORDER BY price, id
+    LIMIT 10;
+
+    -- N회차 데이터 누락 방지 조건
+    SELECT *
+    FROM sales_posts
+    WHERE (price > {key.price}) OR (price = {key.price} AND id > {key.id}) 
     ORDER BY price, id
     LIMIT 10;
     ```
