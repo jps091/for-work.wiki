@@ -1,4 +1,4 @@
-SELECT FOR UPDATE를 활용한 부정적락 & JPA에서 제공하는 긍정적 락에 대해 공부를 하면서 락을 사용하지 않고 ‘**RACE CONDITION 문제를 해결할 수 없을까?**’ 라는 문제로 고민을 하였습니다.
+SELECT FOR UPDATE를 활용한 부정적락, 긍정적 락에 대해 공부를 하면서 락을 사용하지 않고 ‘**RACE CONDITION 문제를 해결할 수 없을까?**’ 라는 문제로 고민을 하였습니다.
 - LOCK 포스팅은 [여기](https://github.com/jps091/for-work/wiki/MVCC-&-SELECT-FOR-UPDATE)를 클릭 해주세요.
 ---
 
