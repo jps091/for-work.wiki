@@ -9,7 +9,7 @@
  - [변경 가능성⬆, 호출 빈도⬆ 데이터 캐싱 전략](https://github.com/jps091/for-work/wiki/%EB%B3%80%EA%B2%BD-%EA%B0%80%EB%8A%A5%EC%84%B1%EC%9D%B4-%EB%86%92%EC%A7%80%EB%A7%8C,-%ED%98%B8%EC%B6%9C-%EB%B9%88%EB%8F%84%EA%B0%80-%EB%86%92%EC%9D%80-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%BA%90%EC%8B%B1-%EC%A0%84%EB%9E%B5)
  - [매번 조인 대신 로컬 캐시 사용, 정말 효과적일까?](https://github.com/jps091/for-work/wiki/%EB%A7%A4%EB%B2%88-%EC%A1%B0%EC%9D%B8-%EB%8C%80%EC%8B%A0-%EB%A1%9C%EC%BB%AC-%EC%BA%90%EC%8B%9C-%EC%82%AC%EC%9A%A9,-%EC%A0%95%EB%A7%90-%ED%9A%A8%EA%B3%BC%EC%A0%81%EC%9D%BC%EA%B9%8C%3F)
  - [Query Dsl을 활용해서 성능 향상시키기](https://github.com/jps091/for-work/wiki/Query-Dsl%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%B4%EC%84%9C-%EC%84%B1%EB%8A%A5-%ED%96%A5%EC%83%81%EC%8B%9C%ED%82%A4%EA%B8%B0)
-- [효율적인 이미지 업로드 방식 with Pre-Signed-URL](https://github.com/jps091/for-work/wiki/%ED%9A%A8%EC%9C%A8%EC%A0%81%EC%9D%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%B0%A9%EC%8B%9D-%EA%B3%A0%EB%AF%BC)
+- [효율적인 이미지 업로드 방식 with Pre-Signed-URL & AVIF](https://github.com/jps091/for-work/wiki/%ED%9A%A8%EC%9C%A8%EC%A0%81%EC%9D%B8-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%97%85%EB%A1%9C%EB%93%9C-%EB%B0%A9%EC%8B%9D-%EA%B3%A0%EB%AF%BC)
 
 ### ❗ 회고
  - [핵심 기능인 메일 발송 기능 RabbitMQ 도입](https://github.com/jps091/for-work/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4%EC%9D%98-%ED%95%B5%EC%8B%AC-%EA%B8%B0%EB%8A%A5%EC%9D%B8-%EB%A9%94%EC%9D%BC-%EB%B0%9C%EC%86%A1-%EA%B8%B0%EB%8A%A5-%EB%B9%84%EB%8F%99%EA%B8%B0-%EA%B4%80%EB%A0%A8-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EA%B3%A0%EB%AF%BC)
