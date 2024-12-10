@@ -22,7 +22,7 @@ SELECT FOR UPDATE를 활용한 부정적락, 긍정적 락에 대해 공부를 �
 
 ---
 
-### 3. RabbitMQ & 레디스의 단일 쓰레드 동작 방식을 활용
+### 3. RabbitMQ & 레디스의 단일 쓰레드 동작 방식 활용 <Write Back 전략>
 
 레디스는 `단일 쓰레드` 동작 방식이기 아무리 많은 요청이 동시에 와도 1개씩 처리하는 특징을 가지고 있습니다. 비동기 큐와 적절히 조합해서 사용하면 락을 걸지 않고 `RACE CONDITION` 문제를 해결할 수 있다고 생각했습니다.
 
@@ -46,8 +46,7 @@ private void increaseResumeSalesQuantity(BuyerMessage message) {
 
 위 코드로 동시에 발행된 메시지를 소비하여도 판매량의 정합성을 맞출 수 있었습니다. 이렇게 수정된 판매량을 실제 데이터베이스에 업데이트하려면 값을 꺼내고 동기화를 시켜줘야 하는  작업이 남아있습니다. 
 
-- 비동기 큐를 사용했기 때문에 결과는 직접 챙겨야 하는 이슈 존재 → @Scheduled 해결
-- 값을 꺼내고 동기화를 시키는 중에도 메시지가 발행되어 레디스에서 계속해서 판매량이 쌓이는 문제 → Lua 스크립트로 해결
+- 비동기 큐를 사용했기 때문에 결과는 직접 챙겨야 하는 이슈 존재 → @Scheduled 사용 
 
 ```java
 @Scheduled(fixedRate = 600000) // 10분마다 확인
@@ -57,7 +56,7 @@ public void syncRedisToDB(){
         log.info("No keys found [syncRedisToDB]");
         return;
     }
-    // key:value에서 값을 깨내면 무조건 값을 0으로 초기화 시킴
+    
     Map<String, Integer> syncData = redisStringUtils.syncAndResetKeys(keys);
     syncData.forEach((key, quantity) -> {
         Long resumeId = Long.valueOf(key.split(":")[1]);
