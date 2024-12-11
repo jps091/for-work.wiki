@@ -44,7 +44,7 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
 ```java
      private void throwApiExceptionIfStatusCode500(Exception e, String retryId, RetryType confirm) {
         if (e instanceof RestClientResponseException restException) {
-            if (restException.getStatusCode().value() == 500) {
+            if (restException.getStatusCode().is5xxServerError()) {
                 retryLogService.register(retryId, confirm, e);
                 throw new ApiException(TransactionErrorCode.SERVER_ERROR);
             }
