@@ -114,10 +114,9 @@ export const handler = async (event, context, callback) => {
 **Pre-Singed-Url & CDN 도입해서 처리 속도 향상 및 이미지 업로드로 인한 서버의 부하를 0% 감소시킬 수 있었습니다.**
 
 - 1GB 파일 기준 32S → 24S 33% 처리 속도 향상
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/04b584a7-a800-4d13-b08d-97a538fb8b9a" />
 
 Pre-Singed-Url & CDN 도입해서 처리 속도 향상 및 이미지 업로드로 인한 서버의 부하를 0% 감소시킬 수 있었습니다.
 
-<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/c1caa007-81d0-4513-a013-0f919d6b35d5" />
-
 - PNG 222KB → WebP 59KB 70% 용량 감소
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/04b584a7-a800-4d13-b08d-97a538fb8b9a" />
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/c1caa007-81d0-4513-a013-0f919d6b35d5" />
