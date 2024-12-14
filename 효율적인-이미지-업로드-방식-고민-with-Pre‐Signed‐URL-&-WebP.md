@@ -42,13 +42,13 @@ Heap 사용량 | 약 500mb | 약 300mb | 약 70mb
 사용자마다 업로드 이미지의 사이즈가 다를 수밖에 없습니다. 서비스를 제공할 때 해당 이미지를 그대로 사용한다면 크기가 각각 다른 이미지를 제공하여 UX가 매우 낮아질 것입니다.
 
 또한 PNG, JPEG 같은 확장자 파일은 용량이 매우 큽니다. 보통 200~300KB 크기인데 서비스를 계속 지속하다 보면 이러한 용량 차이가 매우 큰 트래픽 발생 차이로 연결될 테고 비용이 그만큼 증가할 것입니다.
+
+따라서 `AWS Lambda@Edge`를 활용하여 `Serverless` 방식으로 해당 이슈를 해결 하였습니다.
 - 확장자에 따른 용량 비교 PNG 222KB VS WebP 59KB
 <img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/fcd643dc-5126-4fcb-a065-c18ffb77bdfc" />
 <img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/5d3d2035-59a7-4233-921e-828238194459" />
-<br>
 
 
-따라서 `AWS Lambda@Edge`를 활용하여 `Serverless` 방식으로 해당 이슈를 해결 하였습니다.
 
 ---
 
