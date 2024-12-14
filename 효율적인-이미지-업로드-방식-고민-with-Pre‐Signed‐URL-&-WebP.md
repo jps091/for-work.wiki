@@ -45,6 +45,7 @@ Heap 사용량 | 약 500mb | 약 300mb | 약 70mb
 - 확장자에 따른 용량 비교 PNG 222KB VS WebP 59KB
 <img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/fcd643dc-5126-4fcb-a065-c18ffb77bdfc" />
 <img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/5d3d2035-59a7-4233-921e-828238194459" />
+<br>
 
 
 따라서 `AWS Lambda@Edge`를 활용하여 `Serverless` 방식으로 해당 이슈를 해결 하였습니다.
@@ -53,7 +54,7 @@ Heap 사용량 | 약 500mb | 약 300mb | 약 70mb
 
 ### 1. CND 도입
 
-Lambda@Edge를 CDN에 배포하고 S3에서 이미지를 가져오는 것이 아니라 저장만 하고 CDN에 캐싱 하는 방식을 선택했습니다.
+`Lambda@Edge`를 `CDN`에 배포하고 S3에서 이미지를 가져오는 것이 아니라 저장만 하고 CDN에 `캐싱` 하는 방식을 선택했습니다.
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/45793a81-52e0-41f0-a350-a2254d7652ea" />
 <br> 
 
