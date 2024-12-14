@@ -47,7 +47,7 @@ Heap 사용량 | 약 500mb | 약 300mb | 약 70mb
 <img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/5d3d2035-59a7-4233-921e-828238194459" />
 
 
-따라서 AWS Lambda@Edge를 활용하여 Serverless 방식으로 해당 이슈를 해결 하였습니다.
+따라서 `AWS Lambda@Edge`를 활용하여 `Serverless` 방식으로 해당 이슈를 해결 하였습니다.
 
 ---
 
@@ -58,7 +58,7 @@ Lambda@Edge를 CDN에 배포하고 S3에서 이미지를 가져오는 것이 아
 <br> 
 
 
-CDN을 생성할 때 캐싱 정책의 쿼리 파라미터 옵션을 추가하여 리사이징 및 확장자 변환을 하도록 설정하였습니다.
+`CDN`을 생성할 때 캐싱 정책의 `쿼리 파라미터 옵션`을 추가하여 `리사이징` 및 `확장자 변환`을 하도록 설정하였습니다.
  
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/1967b199-e434-485c-a2f5-478dd971b917" />
 
@@ -66,7 +66,7 @@ CDN을 생성할 때 캐싱 정책의 쿼리 파라미터 옵션을 추가하여
 
 ### 2. Lambda@Edge 생성 및 배포
 
-Lambda@Edge를 생성 하여 CDN의 원본 응답 과정에 배포를 진행 하였습니다. 
+`Lambda@Edge`를 생성 하여 CDN의 원본 응답 과정에 배포를 진행 하였습니다. 
 
 
 <img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/a04a58ec-2f26-46d3-b8d8-6a7c9baef354" />
@@ -106,7 +106,7 @@ export const handler = async (event, context, callback) => {
 };
 ```
 
-- CDN은 글로벌 컨텐츠이기 때문에 Lambda@Edge는 버지니아 북부 리전에서 생성
+- CDN은 글로벌 컨텐츠이기 때문에 Lambda@Edge는 `버지니아 북부` 리전에서 생성
 
 ---
 
