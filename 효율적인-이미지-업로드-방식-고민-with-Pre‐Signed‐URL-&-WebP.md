@@ -1,8 +1,10 @@
+## 이미지 업로드 방식
+
 개발 초기에는 S3에 이미지를 업로드하는 기능을 `MutilpartFile`을 활용하여 구현하였습니다.
 
 해당 방식 말고 `Stream`, `Pre-Signed URL` 방식으로 이미지 업로드하는 방식을 직접 도입하였고 테스트를 진행하고 비교하였습니다.
 <hr>
-<h3>3가지 방식의 장단점 정리</h3>
+<h3>1. 각각의 방식의 장단점</h3>
 
 방식 | MultipartFile | Stream | Pre-Signed URL
 -- | -- | -- | --
@@ -11,7 +13,7 @@
 
 <hr>
 
-<h3>성능 테스트</h3>
+<h3>2. 성능 테스트</h3>
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/85dcfb05-fe12-4bc0-8208-52aca4656f24">
 <br>
 
@@ -35,13 +37,87 @@ Heap 사용량 | 약 500mb | 약 300mb | 약 70mb
 
 ***
 
-<h3>결론 및 추 후 적용 할 것</h3>
+## 이미지 리사이징 & 확장자 변경
 
-`Pre-Signed URL`을 활용하면 클라이언트가 S3에 파일을 직접 업로드함으로써, 서버가 파일 데이터를 처리할 필요가 없습니다.
+사용자마다 업로드 이미지의 사이즈가 다를 수밖에 없습니다. 서비스를 제공할 때 해당 이미지를 그대로 사용한다면 크기가 각각 다른 이미지를 제공하여 UX가 매우 낮아질 것입니다.
+
+또한 PNG, JPEG 같은 확장자 파일은 용량이 매우 큽니다. 보통 200~300KB 크기인데 서비스를 계속 지속하다 보면 이러한 용량 차이가 매우 큰 트래픽 발생 차이로 연결될 테고 비용이 그만큼 증가할 것입니다.
+- 확장자에 따른 용량 비교 PNG 222KB VS WebP 59KB
+<img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/fcd643dc-5126-4fcb-a065-c18ffb77bdfc" />
+<img width="300" height="180" alt="image" src="https://github.com/user-attachments/assets/5d3d2035-59a7-4233-921e-828238194459" />
 
 
-그에 따른 **서버의 부하 감소 및 이미지 업로드 약 33% 처리 속도 향상**을 할 수 있었습니다.
+따라서 AWS Lambda@Edge를 활용하여 Serverless 방식으로 해당 이슈를 해결 하였습니다.
+
+---
+
+### 1. CND 도입
+
+Lambda@Edge를 CDN에 배포하고 S3에서 이미지를 가져오는 것이 아니라 저장만 하고 CDN에 캐싱 하는 방식을 선택했습니다.
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/45793a81-52e0-41f0-a350-a2254d7652ea" />
+<br> 
 
 
-추가적으로 AWS에서 제공하는 `Serverless` `Lambda@Edge`를 활용하여 이미지의 `리사이징` 및 `AVIF` 확장자로 변환하여 **이미지의 용량을 줄이는 것**을 목표로 하고 있습니다.
-<!-- notionvc: db10b18b-9a00-479d-8a2f-1fa1c9f23151 -->
+CDN을 생성할 때 캐싱 정책의 쿼리 파라미터 옵션을 추가하여 리사이징 및 확장자 변환을 하도록 설정하였습니다.
+ 
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/1967b199-e434-485c-a2f5-478dd971b917" />
+
+---
+
+### 2. Lambda@Edge 생성 및 배포
+
+Lambda@Edge를 생성 하여 CDN의 원본 응답 과정에 배포를 진행 하였습니다. 
+
+
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/a04a58ec-2f26-46d3-b8d8-6a7c9baef354" />
+
+```jsx
+// 함수 일부 코드
+export const handler = async (event, context, callback) => {
+  const response = event.Records[0].cf.response;
+  const request = event.Records[0].cf.request;
+
+  console.log(`Response status code: ${response.status}`);
+
+  if (response.status === "404" || response.status === "403") {
+    try {
+      const { BUCKET, originalKey, resizedKey, resizeOptions } =
+        parseRequest(request);
+
+      const originalImage = await fetchOriginalImage(BUCKET, originalKey);
+      if (!originalImage) {
+        console.error("S3 에서 원본 이미지를 찾을 수 없음:", originalKey);
+        return callback(null, response);
+      }
+
+      const resizedImage = await resizedImage(originalImage, resizeOptions);
+
+      return buildSuccessResponse(
+        callback,
+        response,
+        resizedImage,
+        resizeOptions.format
+      );
+    } catch (err) {
+      console.error("이미지 처리중 오류 발생:", err);
+      return callback(null, response);
+    }
+  }
+};
+```
+
+- CDN은 글로벌 컨텐츠이기 때문에 Lambda@Edge는 버지니아 북부 리전에서 생성
+
+---
+
+### 3. 결론
+**Pre-Singed-Url & CDN 도입해서 처리 속도 향상 및 이미지 업로드로 인한 서버의 부하를 0% 감소시킬 수 있었습니다.**
+
+- 1GB 파일 기준 32S → 24S 33% 처리 속도 향상
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/04b584a7-a800-4d13-b08d-97a538fb8b9a" />
+
+Pre-Singed-Url & CDN 도입해서 처리 속도 향상 및 이미지 업로드로 인한 서버의 부하를 0% 감소시킬 수 있었습니다.
+
+<img width="500" height="250" alt="image" src="https://github.com/user-attachments/assets/c1caa007-81d0-4513-a013-0f919d6b35d5" />
+
+- PNG 222KB → WebP 59KB 70% 용량 감소
