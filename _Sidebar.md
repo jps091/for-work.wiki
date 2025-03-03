@@ -15,6 +15,7 @@
  - [도메인을 도입한 이유](https://github.com/jps091/for-work/wiki/%EB%8F%84%EB%A9%94%EC%9D%B8%EC%9D%84-%EB%8F%84%EC%9E%85%ED%95%9C-%EC%9D%B4%EC%9C%A0)
  - [결제에서 멱등성이란?](https://github.com/jps091/for-work/wiki/%EC%95%88%EC%A0%95%EC%A0%81%EC%9D%B8-%EA%B2%B0%EC%A0%9C-%EC%9A%94%EC%B2%AD-API-%EC%84%A4%EA%B3%84%ED%95%98%EA%B8%B0)
  - [복잡한 검색 조건 처리 방법](https://github.com/jps091/for-work/wiki/%EA%B2%80%EC%83%89-%EC%A1%B0%EA%B1%B4-%EC%B2%98%EB%A6%AC-%EB%B0%A9%EB%B2%95)
+ - [JPA 관계 설정 및 데이터 삭제 전략: 단방향 설계와 Soft Delete 적용](https://github.com/jps091/for-work/wiki/JPA-%EA%B4%80%EA%B3%84-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%82%AD%EC%A0%9C-%EC%A0%84%EB%9E%B5:-%EB%8B%A8%EB%B0%A9%ED%96%A5-%EC%84%A4%EA%B3%84%EC%99%80-Soft-Delete-%EC%A0%81%EC%9A%A9)
 
 ### ❗ 트러블 슈팅
 - [왜 h2 메모리 DB가 연결이 안될까?](https://github.com/jps091/for-work/wiki/%EC%99%9C-h2-%EB%A9%94%EB%AA%A8%EB%A6%AC-DB%EA%B0%80-%EC%97%B0%EA%B2%B0%EC%9D%B4-%EC%95%88%EB%90%A0%EA%B9%8C%3F)
