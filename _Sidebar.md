@@ -31,6 +31,3 @@
 ### ❗ 테스트 코드
  - [테스트 코드 작성 방법](https://github.com/jps091/for-work/wiki/%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-%EB%B0%A9%EB%B2%95)
 
-### ❗ CI/CD
- - [다양한 CI/CD 프로세스 구축 하기](https://github.com/jps091/for-work/wiki/%EC%83%81%ED%99%A9%EC%97%90-%EB%A7%9E%EB%8A%94-CI-CD-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4-%EA%B5%AC%EC%B6%95-%EB%B0%A9%EB%B2%95%EC%97%90-%EB%8C%80%ED%95%9C-%EA%B3%A0%EB%AF%BC)
-
