@@ -10,8 +10,80 @@
         1. 주문 내역 데이터를 먼저 삭제하는 방식은 데이터 무결성 관점에서는 올바를 수 있으나, 사후 관리 측면에서 적절한 해결책이 아니며, 주문 데이터는 로그성 데이터가 아닌 정보성 데이터로서 보존되어야 함.
 
 - **해결 과정**
-    1. 위에서 언급한 문제점 때문에 해당 프로젝트에서는 단방향 관계만을 사용하였습니다. 단방향 관계를 설계할 때는 생성·조회·수정·삭제의 주기가 동일한지, 같은 군집에 속하는지, 결합도를 고려하여 엔티티를 설계하였습니다. [(OrderEntity 실제 코드 예시)](https://github.com/jps091/for-work/blob/dev/src/main/java/project/forwork/api/domain/order/infrastructure/OrderEntity.java)
+    1. 위에서 언급한 문제점 때문에 해당 프로젝트에서는 단방향 관계만을 사용하였습니다. 단방향 관계를 설계할 때는 생성·조회·수정·삭제의 주기가 동일한지, 같은 군집에 속하는지, 결합도를 고려하여 엔티티를 설계하였습니다.
+        
+        ```java
+        // OrderEntity 실제 코드 예시
+        @Entity
+        @Table(name = "orders")
+        @Getter
+        @SuperBuilder
+        @EqualsAndHashCode(callSuper = true)
+        @NoArgsConstructor(access = AccessLevel.PROTECTED)
+        public class OrderEntity extends BaseTimeEntity {
+        
+            @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+            @Column(name = "order_id")
+            private Long id;
+        
+            @ManyToOne(fetch = FetchType.LAZY)
+            @JoinColumn(name = "user_id") @NotNull
+            private UserEntity userEntity;
+        
+            @Column(length = 25, name = "request_id") @NotNull
+            private String requestId;
+        
+            @Column(precision = 8, name = "total_amount") @NotNull
+            private BigDecimal totalAmount;
+        
+            @Enumerated(EnumType.STRING)
+            @NotNull
+            private OrderStatus status;
+        
+            @Column(name = "paid_at", columnDefinition = "TIMESTAMP")
+            private LocalDateTime paidAt;
+        
+            public static OrderEntity from(Order order){
+                OrderEntity orderEntity = new OrderEntity();
+                orderEntity.id = order.getId();
+                orderEntity.userEntity = UserEntity.from(order.getUser());
+                orderEntity.requestId = order.getRequestId();
+                orderEntity.totalAmount = order.getTotalAmount();
+                orderEntity.status = order.getStatus();
+                orderEntity.paidAt = order.getPaidAt();
+                return orderEntity;
+            }
+        
+            public Order toModel(){
+                return Order.builder()
+                        .id(id)
+                        .user(userEntity.toModel())
+                        .requestId(requestId)
+                        .totalAmount(totalAmount)
+                        .status(status)
+                        .paidAt(paidAt)
+                        .build();
+            }
+        }
+        ```
+        
     2. Hard Delete로 인한 데이터 유실 문제를 방지하기 위해 Soft Delete 방식을 적용하였습니다. 각 테이블에 status 컬럼을 추가하고, delete 또는 block 상태로 변경하여 데이터를 관리할 수 있도록 설계하였습니다.
+        
+        ```java
+          @Transactional
+          public void delete(Long resumeId, CurrentUser currentUser) {
+              Resume resume = resumeRepository.getByIdWithThrow(resumeId);
+              // 삭제 권한 확인
+              validateAuthor(currentUser, resume);
+        
+              s3Service.deleteFile(resume.getDescriptionImageUrl());
+              
+              // 삭제 상태로 변환후 저장
+              resume = resume.delete();
+              resumeRepository.save(resume);
+          }
+        ```
+        
     
 - **성과**
     - JPA를 처음 사용할 때는 관계 설정에 대한 고민 없이 기계적으로 관계를 설정하였으며, 특히 양방향 관계에서 `Cascade.ALL`을 사용함으로써 Hard Delete로 인한 데이터 유실 문제를 고려하지 못한 채 개발을 진행했습니다.
