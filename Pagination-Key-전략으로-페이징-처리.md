@@ -20,8 +20,11 @@
 
 <aside>
 
-2. 정렬 조건에 해당하는 키만 가지고 정렬을 진행할 경우 데이터 누락이 발생할 수도 있음
+2. 정렬 조건에 해당하는 키만 가지고 정렬을 진행할 경우 데이터 누락 및 일관되지 않은 `nondeterministic` 정렬 결과를 발생시킴
+
+- 해당 문제는 [MySQL 공식 문서](https://dev.mysql.com/doc/refman/8.0/en/limit-optimization.html) 참고
 </aside>
+
 
 <aside>
 
