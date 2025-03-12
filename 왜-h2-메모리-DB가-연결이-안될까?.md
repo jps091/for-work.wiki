@@ -82,3 +82,5 @@
 ### ✔결론
 
 이번 문제 해결 과정을 통해 `@DataJpaTest`가 JPA 관련 `Repository`만 스캔하며, `QueryDsl 관련 빈`을 명시적으로 등록해야 한다는 것을 배웠습니다. 또한, `@Sql`을 통해 테스트 데이터를 미리 설정하고 테스트 후 데이터를 삭제하는 방식에 대해 더 깊이 이해할 수 있었습니다.
+
+- (테스트 코드 Github)[https://github.com/jps091/for-work/blob/dev/src/test/java/project/forwork/api/domain/resume/infrastructure/ResumeRepositoryCustomImplTest.java]
