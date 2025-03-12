@@ -19,7 +19,67 @@ for-work 에서 가장 중요한 비지니스 로직은 `결제`, `메일 발송
         });
     }
 ```
+해당 로직과 발생할 수 있는 엣지 케이스에 대해 단위 테스트를 통해 검증까지 하였습니다.
 
+1. 같은 유저가 주문 요청을 5초 이내로 반복 하면 예외를 발생 시킨다.
+2. 같은 유저가 주문 요청을 5초 이후로 반복 하면 예외를 발생 시키지 않는다.
+3. 다른 유저가 주문 요청을 5초 이내로 반복 하면 예외를 발생 시키지 않는다.
+
+```groovy
+    def "같은 유저가 주문 요청을 5초 이내로 반복 하면 예외를 발생 시킨다."(){
+        given:
+        var firstRequestId = "3900_1-12345"
+        var secondRequestId = "4900_1-54321"
+        var order = Order.builder()
+                .id(1L)
+                .requestId(firstRequestId)
+                .build()
+
+        orderRepository.findByRequestId(secondRequestId) >> Optional.of(order)
+
+        when:
+        orderService.validRequestId(secondRequestId)
+
+        then:
+        var e = thrown(ApiException.class)
+    }
+
+    def "같은 유저가 주문 요청을 5초 이후로 반복 하면 예외를 발생 시키지 않는다."(){
+        given:
+        var firstRequestId = "3900_1-12345"
+        var secondRequestId = "5100_1-54321"
+        var order = Order.builder()
+                .id(1L)
+                .requestId(firstRequestId)
+                .build()
+
+        orderRepository.findByRequestId(secondRequestId) >> Optional.of(order)
+
+        when:
+        orderService.validRequestId(secondRequestId)
+
+        then:
+        noExceptionThrown()
+    }
+
+    def "다른 유저가 주문 요청을 5초 이내로 반복 하면 예외를 발생 시키지 않는다."(){
+        given:
+        var firstRequestId = "3900_1-12345"
+        var secondRequestId = "4900_2-54321"
+        var order = Order.builder()
+                .id(1L)
+                .requestId(firstRequestId)
+                .build()
+
+        orderRepository.findByRequestId(secondRequestId) >> Optional.of(order)
+
+        when:
+        orderService.validRequestId(secondRequestId)
+
+        then:
+        noExceptionThrown()
+    }
+```
 
 ***
 
