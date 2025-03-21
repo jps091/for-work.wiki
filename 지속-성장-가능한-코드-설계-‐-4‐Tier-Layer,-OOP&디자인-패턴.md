@@ -1,76 +1,122 @@
+## 개요
 
-### ✔기존 3-Tier Layer 아키텍처를 도입 하지 않은 이유
+📌 Spring 프레임워크를 사용할 때, JPA는 다음과 같은 이유로 널리 사용됩니다:
 
-스프링을 처음 배울때 기본적으로 Repository → Service → Controller 계층 순서로 공부를 하고, 
+1. **객체지향적인 개발**이 가능하며, 복잡한 테이블 관계를 쉽게 다룰 수 있다.
+2. **SQL을 직접 작성할 필요 없이**, 유지보수성과 생산성이 향상된다.
 
-당연하게 이러한 구조가 익숙하고 '어떤 장단점이 있는가' 에 대해서는 전혀 생각을 안해보고 사용 했던 구조 였습니다.  
+하지만, 특정 외부 요인으로 인해 다른 기술을 도입해야 할 때, **JPA Repository 및 JPA Entity와의 강한 결합**은 유지보수와 확장을 어렵게 만듭니다.
 
-제가 추구하는 코드가 무엇인지 다시 한번 생각 해보았고 Presentation, Business, Persistence 계층을 가진 아키텍처에 단점을 조사 해보았습니다.
-
-1. 데이터베이스 위주의 설계를 한다.
-2. 동시 작업이 어려워진다.
-3. 도메인 보다는 함수 위주의 절처지향적인 프로그램이 된다.
-4. 의존성에 대한 고민을 유도하지 않는다.
-5. 서비스 계층에서 모든 일을 처리한다 → Transaction Scripts
-6. 규모가 커질수록 확장성이 떨어진다.
-
-이 정도로 조사를 해보았는데 제 수준에서 체감이 드는 단점은 3, 4, 5번이었습니다.
-
-따라서 해당 프로젝트는 4‐Tier Layer 방식으로 설계하기로 결정하였습니다.
+이 문서에서는 이러한 문제를 해결하기 위해 **4-Tier Layer 아키텍처를 도입하고, JPA와의 강결합을 해소하는 과정**을 정리하였습니다.
 
 ---
 
-### ✔도메인 <서비스란 무엇일까?>
+## 1. 기존 3-Tier Layer의 문제점
 
-계층을 식별 하는 어노테이션인 @Repository,@Serivce, @Controller 가 무엇인지 한단어로 이야기 해보라고 하면
+Spring을 처음 접할 때, 일반적으로 **Repository → Service → Controller** 계층 구조를 사용합니다. 하지만, 이 구조의 단점을 깊이 고민해본 적은 없었습니다.
 
-- @Repository = 저장소
-- @Controller = 제어부
-- @Service = 서비스?
+조사를 통해 다음과 같은 문제점을 발견했습니다:
 
-서비스만 딱 말 할 수 있는 단어가 떠오르지 않았습니다. 그래서 [스프링 공식 깃허브](https://github.com/spring-projects/spring-framework/blob/main/spring-context/src/main/java/org/springframework/stereotype/Service.java)에 서비스에 대한 설명을 주석(28~34줄)으로 설명 한 부분을 참고 하였습니다.
+1. 데이터베이스 중심적인 설계가 된다.
+2. 동시 작업이 어려워진다.
+3. 도메인보다는 함수 위주의 절차지향적인 코드가 된다.
+4. 의존성 관리에 대한 고민이 부족하다.
+5. 서비스 계층에서 모든 로직을 처리하여 **Transaction Script** 형태가 된다.
+6. 규모가 커질수록 확장성이 떨어진다.
 
-```java
+특히, **JPA Entity가 비즈니스 로직을 직접 포함할 경우 유지보수성과 확장성이 떨어지는 문제**가 가장 큰 단점으로 다가왔습니다.
+
+이에 따라 **4-Tier Layer 방식으로 아키텍처를 개선하기로 결정하였습니다.**
+
+> ⚠️ 프로젝트의 규모와 상황에 따라 적절한 설계 방식을 고려해야 합니다.
+> 
+
+---
+
+## 2. 4-Tier Layer 도입 전 Service 계층의 역할 재정립
+
+### 기존의 계층 구조
+
+Spring에서는 `@Repository`, `@Service`, `@Controller`로 계층을 구분합니다:
+
+- `@Repository` = 데이터 저장소
+- `@Controller` = 제어부
+- `@Service` = ❓
+
+`@Service`의 역할이 명확하지 않았고, 이를 더 깊이 이해하기 위해 [Spring 공식 GitHub](https://github.com/spring-projects/spring-framework/blob/main/spring-context/src/main/java/org/springframework/stereotype/Service.java)의 주석을 참고했습니다:
+
+```
 /**
+ * 28 ~ 34 line
  * Indicates that an annotated class is a "Service", originally defined by Domain-Driven
  * Design (Evans, 2003) as "an operation offered as an interface that stands alone in the
  * model, with no encapsulated state."
- *
- * <p>May also indicate that a class is a "Business Service Facade" (in the Core J2EE
- * patterns sense), or something similar. This annotation is a general-purpose stereotype
- * and individual teams may narrow their semantics and use as appropriate.
  */
 ```
 
-중요한 키워드로 해석해보면 서비스란 `DDD에서 정의된 서비스를 지칭하는 어노테이션, 비지니스 서비스 Facade` 라고 설명 되어 있습니다. 
+여기서 핵심 개념은 **서비스란 비즈니스 로직을 수행하는 것이 아니라, "도메인에게 일을 시키는 역할"**이라는 점입니다.
 
-현제 제 수준으로 이해한 서비스는   비지니스 로직을 구현하고 수행하는 계층이 아니라 비지니스 로직을 위임하는 계층 즉 **`@Repository에서 도메인을 가져와서 도메인에게 일을 시키는 매니저` `역활`** 이라고 이해 했습니다.
-
-해당 내용을 바탕으로 Service 로직을 비즈니스 로직을 들고있는 도메인 계층으로 분리는 리팩토링 하였습니다.
+이를 반영하여 **Service 계층을 비즈니스 로직이 아닌 도메인 로직을 조정하는 계층**으로 변경하기로 했습니다.
 
 ---
 
-### ✔OOP, 디자인 패턴 활용 (DIP & 어댑터 패턴)
+## 3. 도메인 계층 추가
 
-4‐Tier Layer 구조 뿐만 아니라, DIP & 어댑터 패턴을 활용하여 아래와 같은 장점을 적용한 코드 설계를 하였습니다.
+### 개선 방향
 
-- 의존성 역전을 하기 때문에 서비스 계층과 영속성 계층간의 강결합을 해소 시켜 준다.
-- 특정 기술에 의존적 이지 않고, Testablity도 높아 진다.
+- **JPA Entity와의 강한 결합을 해소**하고, 기술 독립적인 도메인 클래스를 추가
+- **비즈니스 로직을 도메인에 구현**하고, Service는 도메인에게 작업을 위임하는 역할 수행
+- **비즈니스 로직에서 특정 기술(JPA 등)에 대한 의존성을 제거**
 
----
+### 적용 결과
 
-### ✔성과
-
-- **도메인이 실제 비지니스 로직을 들고 있기 때문에 서비스계층은 최대한 얇게 유지 할 수 있습니다.**
-    - ResumeService 코드 214줄 → 166줄 약 20% 감소
-- **특정 기술에 대한 결합도가 낮아지며 비지니스에 대한 강한 응집도 및 관심사 분리 효과를 얻을수 있습니다.**
-- **유지 보수성이 높아지며 Testablity도 높일 수 있습니다.**
-- **엔티티 간 순환 참조 발생 및 God-Object 방지할 수 있습니다.**
+- 기존 `ResumeService`의 코드가 **214줄 → 166줄(약 20% 감소)**
+- `Presentation, Application, Domain, Persistence`의 **4계층으로 분리**하여 확장성과 유지보수성 향상
 
 ---
 
-### ✔결론
+## 4. 어댑터 패턴을 통한 JPA Repository 결합도 낮추기
 
-물론 기존 3계층 아키텍처를 이용한 좋은 프로그램도 무수히 많을 것이고 당연히 장점도 있다고 생각하고 프로젝트 규모나 상황에 따라서 어떤 아키텍처를 선택 해야 할지 다르다고 생각합니다.
+### 문제점
 
-하지만 전 절차지향적인 코드 보다는 객체지향을 추구하는 코드를 작성 하고 싶었고 위에서 설명드린 '서비스란 무엇인가'에 대한 생각을 토대로 도메인, 어플리케이션 계층을  추가하는것이 장점이 더 많다고 생각해서 `Presentation, Application, Domain, Persistence` 4계층으로 이루어진 프로젝트를 구성하였습니다.
+JPA Repository를 직접 사용할 경우, 서비스 로직이 특정 기술(JPA)에 강하게 결합됩니다.
+
+### 해결 방법
+
+- **Repository를 인터페이스로 추상화**하여 JPA 의존성을 제거
+- **DIP(Dependency Inversion Principle) 적용**으로 기술 교체 및 테스트 용이성(Testability) 향상
+- **UUID, LocalDateTime 같은 변하는 값**을 쉽게 Mocking할 수 있도록 설계
+
+> 📌 DIP를 활용하면 특정 기술(JPA)에 대한 결합도를 낮추고, 유지보수성과 테스트 용이성이 크게 향상됩니다.
+> 
+
+> **✔** Testability 향상 되는 이유
+> 
+
+> 🔹 FakeRepository 같은 순수 JAVA 객체 정의 가능 → 무분별한 Mock 남발 방지
+> 
+
+> 🔹 UUID, 시간값 같은 변하는 값을 고정된 값으로 지정할 수 있음.
+> 
+
+---
+
+## 5. 성과
+
+✅ **Service 계층을 얇게 유지**하여 가독성과 유지보수성 향상
+
+✅ **기술 의존성을 낮추고, 비즈니스 로직의 응집도를 강화**
+
+✅ **테스트 용이성(Testability) 향상**으로 코드 안정성 증가
+
+✅ **JPA Entity 간 순환 참조 및 God-Object 문제 해결**
+
+---
+
+## 6. 결론
+
+기존 3-Tier Layer 아키텍처는 간단한 프로젝트에서는 충분히 유용하지만, 규모가 커질수록 확장성과 유지보수성이 떨어지는 문제가 발생합니다.
+
+이번 개선을 통해 **기술 독립적인 도메인 계층을 추가하고, 서비스 계층을 단순 조정자로 역할을 변경**함으로써 객체지향적인 설계를 적용할 수 있었습니다.
+
+앞으로도 프로젝트의 규모와 상황에 따라 유연한 설계를 고민하며, 더 나은 아키텍처를 적용할 수 있도록 노력할 것입니다. 🚀
