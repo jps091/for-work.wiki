@@ -25,19 +25,21 @@ public class ApiException extends RuntimeException implements ApiExceptionIfs{
 
 ```java
 @ApiResponses({
-  @ApiResponse(responseCode = "400", description = "잘못된 요청 또는 이메일 인증 실패",
+  @ApiResponse(responseCode = "400", description = "잘못된 요청",
           content = @Content(mediaType = "application/json",
                   schema = @Schema(implementation = Api.class),
                   examples = {
-                          @ExampleObject(name = "BAD_REQUEST",
-                                  value = "{ \"result\": { \"resultCode\": 1402, \"resultMessage\": \"잘못된 요청.\", \"resultDescription\": \"잘못된 요청.\" }, \"body\": null }"),                                                        
-                          @ExampleObject(name = "EMAIL_VERIFY_FAIL",
-                                  value = "{ \"result\": { \"resultCode\": 1406, \"resultMessage\": \"이메일 인증코드가 일치 하지 않습니다.\", \"resultDescription\": \"이메일 인증코드가 일치 하지 않습니다.\" }, \"body\": null }")
+                          @ExampleObject(name = "PASSWORD_NOT_MATCH",
+                                  value = "{ \"result\": { \"resultCode\": 1404, \"resultMessage\": \"비밀번호가 일치하지 않습니다.\", \"resultDescription\": \"실패\" }, \"body\": null }"),
+                          @ExampleObject(name = "DELETE_USER",
+                                  value = "{ \"result\": { \"resultCode\": 1407, \"resultMessage\": \"회원 탈퇴한 유저 입니다.\", \"resultDescription\": \"실패\" }, \"body\": null }")
                   })),
-  @ApiResponse(responseCode = "404", description = "사용자를 찾을 수 없음",
+  @ApiResponse(responseCode = "404", description = "리소스 존재 하지 않음",
           content = @Content(mediaType = "application/json",
-                  schema = @Schema(implementation = Api.class)))
-})
+                  schema = @Schema(implementation = Api.class),
+                  examples = @ExampleObject(name = "EMAIL_NOT_FOUND",
+                          value = "{ \"result\": { \"resultCode\": 1402, \"resultMessage\": \"존재하지 않는 이메일입니다.\", \"resultDescription\": \"실패\" }, \"body\": null }")
+          ))
 ```
 
 ### ❌ 주요 문제점
@@ -159,7 +161,7 @@ public Api<LoginResponse> login(
     return Api.OK(loginResponse);
 }
 ```
-### 📌 Swagger UI
+### 📌 Swagger UI [클릭](http://43.201.73.11:8085/swagger-ui/index.html?urls.primaryName=%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20For-work%20Service%20%EB%8F%84%EB%A9%94%EC%9D%B8%20API#/)
 <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/62f03752-5e12-48a2-a499-d4802fb21ad8" />
 
 
