@@ -25,15 +25,12 @@ public class ApiException extends RuntimeException implements ApiExceptionIfs{
 
 ```java
 @ApiResponses({
-  @ApiResponse(responseCode = "200", description = "로그인 성공",
-          content = @Content(mediaType = "application/json",
-                  schema = @Schema(implementation = Api.class))),
   @ApiResponse(responseCode = "400", description = "잘못된 요청 또는 이메일 인증 실패",
           content = @Content(mediaType = "application/json",
                   schema = @Schema(implementation = Api.class),
                   examples = {
                           @ExampleObject(name = "BAD_REQUEST",
-                                  value = "{ \"result\": { \"resultCode\": 1402, \"resultMessage\": \"잘못된 요청.\", \"resultDescription\": \"잘못된 요청.\" }, \"body\": null }"),
+                                  value = "{ \"result\": { \"resultCode\": 1402, \"resultMessage\": \"잘못된 요청.\", \"resultDescription\": \"잘못된 요청.\" }, \"body\": null }"),                                                        
                           @ExampleObject(name = "EMAIL_VERIFY_FAIL",
                                   value = "{ \"result\": { \"resultCode\": 1406, \"resultMessage\": \"이메일 인증코드가 일치 하지 않습니다.\", \"resultDescription\": \"이메일 인증코드가 일치 하지 않습니다.\" }, \"body\": null }")
                   })),
