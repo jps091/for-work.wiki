@@ -161,7 +161,7 @@ public Api<LoginResponse> login(
     return Api.OK(loginResponse);
 }
 ```
-### 📌 Swagger UI [클릭](http://43.201.73.11:8085/swagger-ui/index.html?urls.primaryName=%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20For-work%20Service%20%EB%8F%84%EB%A9%94%EC%9D%B8%20API#/)
+### 📌 [Swagger 명세서](http://43.201.73.11:8085/swagger-ui/index.html?urls.primaryName=%EC%A0%84%EC%B2%B4%20%EC%82%AC%EC%9A%A9%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20For-work%20Service%20%EB%8F%84%EB%A9%94%EC%9D%B8%20API#/)
 <img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/62f03752-5e12-48a2-a499-d4802fb21ad8" />
 
 
