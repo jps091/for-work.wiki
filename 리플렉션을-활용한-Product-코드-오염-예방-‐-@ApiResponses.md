@@ -168,7 +168,7 @@ public Api<LoginResponse> login(
 
 ✅ **단 한 줄**의 `@ApiErrorCode` 어노테이션으로 Swagger 문서 자동화 완료 🎉
 
-✅ **Controller 코드량 30~50% 감소**, 중복 제거
+✅ **Controller 코드량 10~30% 감소**, 중복 제거
 
 ✅ **Docs 코드가 Product 코드에 침투하는 것을 방지**하여 **가독성과 유지보수성** 향상
 
