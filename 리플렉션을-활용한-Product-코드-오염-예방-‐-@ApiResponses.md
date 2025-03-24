@@ -149,6 +149,7 @@ private Example getSwaggerExample(ErrorCodeIfs errorCode){
 ## 4. 🎯 결과: 코드 단순화 및 유지보수성 향상
 
 ### 📌 적용 후 개선된 API 코드
+- [기존 방식 코드](https://github.com/jps091/for-work/wiki/%EB%A6%AC%ED%94%8C%EB%A0%89%EC%85%98%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-Product-%EC%BD%94%EB%93%9C-%EC%98%A4%EC%97%BC-%EC%98%88%EB%B0%A9-%E2%80%90-@ApiResponses#%EA%B8%B0%EC%A1%B4-apiresponses-%EB%B0%A9%EC%8B%9D%EC%9D%98-%EB%AC%B8%EC%A0%9C%EC%A0%90)
 
 ```java
 @ApiErrorCode(domain = UserErrorCode.class, errorCode = {"EMAIL_NOT_FOUND", "DELETE_USER", "PASSWORD_NOT_MATCH"})
