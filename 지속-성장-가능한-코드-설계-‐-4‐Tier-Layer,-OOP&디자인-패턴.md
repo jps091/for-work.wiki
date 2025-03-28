@@ -70,7 +70,7 @@ Spring에서는 `@Repository`, `@Service`, `@Controller`로 계층을 구분합�
 
 ### 적용 결과
 
-- 기존 `ResumeService`의 코드가 **214줄 → 166줄(약 20% 감소)**
+- 기존 `ResumeService`의 코드가 **214줄 → 186줄(약 15% 감소)** 전체 Service 계층 코드량 평균 약 20% 감소
 - `Presentation, Application, Domain, Persistence`의 **4계층으로 분리**하여 확장성과 유지보수성 향상
 
 ---
