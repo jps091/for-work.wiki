@@ -2,7 +2,7 @@
 
 개발 초기에는 `MultipartFile`을 활용하여 S3에 이미지를 업로드하는 방식을 사용하였습니다. 
 
-하지만 성능 개선을 위해 `Pre-Signed URL`을 도입하여 테스트를 진행하고 비교하였습니다.
+하지만 성능 개선을 위해 **`Pre-Signed URL`을 적용**하여 테스트를 진행하고 비교하였습니다.
 
 ## 1️⃣ 업로드 방식 비교
 <img width="552" height="200" alt="image" src="https://github.com/user-attachments/assets/736ca28b-d47e-4281-a85a-1ea412903ecf" />
@@ -26,7 +26,7 @@
 
 판매자가 업로드하는 이미지의 크기와 확장자는 다양합니다. 이를 그대로 제공하면 상이한 이미지 크기로 인해 UX가 저하되고, PNG/JPEG 같은 확장자 파일은 용량이 크므로 트래픽 비용 증가로 이어집니다.
 
-✅ **해결책:** `AWS Lambda@Edge`를 활용한 `Serverless` 방식으로 이미지 리사이징 & 확장자 변경 수행
+✅ **해결책:** `AWS Lambda@Edge`를 활용한 `Serverless` 방식으로 **이미지 리사이징 & 확장자 변경** 수행
 
 ## 1️⃣ CDN 도입
 
