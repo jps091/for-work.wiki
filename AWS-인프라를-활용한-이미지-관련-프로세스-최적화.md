@@ -85,7 +85,25 @@ S3에서 직접 이미지를 제공하는 것이 아니라, **CloudFront (CDN)�
       return buildSuccessResponse(callback, response, resizedImage, resizeOptions.format); // 응답 생성
     }
     ```
-    
+
+***
+
+### ⚠️ Lambda@Edge 배포 시 발생한 문제 해결 - with CloudWatch
+
+**🔹 문제:**
+배포 후 `CloudWatch`를 확인하니 Lambda@Edge가 **타임아웃(Timeout) 오류**를 발생시키는 문제가 있었습니다.</br></br>
+</br></br>
+
+<img width="900" alt="image" src="https://github.com/user-attachments/assets/607796db-73fb-4134-a415-8f96f15f243b" />
+
+</br></br>
+**🔹 해결 방법:**
+Lambda@Edge의 **타임아웃 시간을 3초 → 5초로 증가**하여 해결하였습니다.
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/02f8dbee-47d8-46a9-9b1c-c45c571f613d" />
+
+> 클라우드워치를 통해 실시간 로그를 확인하며 문제를 해결할 수 있었습니다! ✅
+>
 
 ---
 
