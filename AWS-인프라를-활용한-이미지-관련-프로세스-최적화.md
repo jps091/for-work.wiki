@@ -87,7 +87,7 @@ S3에서 직접 이미지를 제공하는 것이 아니라, **CloudFront (CDN)**
 
 ---
 
-## 2️⃣ 결과 비교
+## 3️⃣ 결과 비교
 
 <img width="900" height="500" alt="image" src="https://github.com/user-attachments/assets/9c658eb4-4f3a-44f3-83de-40e1222ecd7d" />
 
