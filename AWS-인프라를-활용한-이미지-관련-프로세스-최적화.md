@@ -53,6 +53,7 @@ S3에서 직접 이미지를 제공하는 것이 아니라, **CloudFront (CDN)�
 - 클라이언트의 **요청 URL을 분석하**여 이미지 변환에 필요한 **파라미터(크기, 품질, 포맷 등)를 추출**하고, 이를 기반으로 **원본 서버에 요청할 새로운 URL**을 생성합니다.
     
     ```jsx
+    // Viewer Request 핵심 코드 블록
     const params = parse(request.querystring); // 쿼리 문자열 파싱
     
     const folderName = [ // 요청 URL의 폴더 경로 생성
@@ -72,7 +73,7 @@ S3에서 직접 이미지를 제공하는 것이 아니라, **CloudFront (CDN)�
 - 이미지의 폭은 고정(750)되고, 높이는 원본 이미지 비율에 맞게 `Sharp` 라이브러리를 통해 동적으로 결정
     
     ```jsx
-    // 핵심 코드 블록
+    // Origin Response 핵심 코드 블록
     if (response.status === "404" || response.status === "403") { // 오류 응답 처리
     	// 요청 파싱
       const { BUCKET, originalKey, resizedKey, resizeOptions } = parseRequest(request); 
