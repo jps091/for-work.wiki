@@ -134,6 +134,6 @@ Transaction tx = Transaction.create(currentUser, body.getRequestId(), body.getPa
 
 ### 최종 흐름 및 정리
 
-<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/598d9f25-bd3b-4bf2-934b-7950783da707" />
+<img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/4b7a51e1-465d-460c-b88d-3c56eb5fb5da" /></br>
 
 핵심 비지니스 로직에 대해`재시도` 기능을 도입 해서 서비스에 `안정성`을 높였고, 관련 `로그`를 저장하여 추후 문제가 발생 했을시 `대처`가 가능 하도록 서비스를 설계 하였습니다.
