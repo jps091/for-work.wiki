@@ -34,7 +34,8 @@
 
 ### ❗ 쉘 스크립트 
  - [장애 발생 시 로그를 분석·요약 스크립트 구축](https://github.com/jps091/for-work/wiki/%EC%89%98-%EC%8A%A4%ED%81%AC%EB%A6%BD%ED%8A%B8-%EA%B8%B0%EB%B0%98-%EC%9E%90%EB%8F%99%ED%99%94-%EC%97%90%EB%9F%AC-%EB%A1%9C%EA%B7%B8-%EB%B6%84%EC%84%9D-%EC%8B%9C%EC%8A%A4%ED%85%9C)
- - [FIND, GREP 명령어 문제 풀이 with AWK](https://github.com/jps091/for-work/wiki/FIND,-GREP-%EB%AA%85%EB%A0%B9%EC%96%B4-%EB%AC%B8%EC%A0%9C-%ED%92%80%EC%9D%B4-with-AWK)
+ - [FIND, GREP 명령어 문제 풀이1 with AWK](https://github.com/jps091/for-work/wiki/FIND,-GREP-%EB%AA%85%EB%A0%B9%EC%96%B4-%EB%AC%B8%EC%A0%9C-%ED%92%80%EC%9D%B4-with-AWK)
+ - [FIND, GREP 명령어 문제 풀이2 with AWK](https://github.com/jps091/for-work/wiki/FIND,-GREP-%EB%AA%85%EB%A0%B9%EC%96%B4-%EB%AC%B8%EC%A0%9C-%ED%92%80%EC%9D%B42-with-AWK)
  - [SED 명령어 문제 풀이](https://github.com/jps091/for-work/wiki/SED-%EB%AC%B8%EC%A0%9C-%ED%92%80%EC%9D%B4)
 
 
